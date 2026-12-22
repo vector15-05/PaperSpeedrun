@@ -6,7 +6,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "stage:fetch": "bun workers/fetch/src/main.ts"
+    "stage:fetch": "bun workers/fetch/src/main.ts",
+    "stage:script": "bun workers/script/src/main.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
