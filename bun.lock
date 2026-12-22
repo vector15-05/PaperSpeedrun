@@ -37,6 +37,14 @@
         "@ps/storage": "workspace:*",
       },
     },
+    "workers/tts": {
+      "name": "@ps/tts-worker",
+      "dependencies": {
+        "@ps/shared": "workspace:*",
+        "@ps/storage": "workspace:*",
+        "zod": "^4.6.7",
+      },
+    },
   },
   "packages": {
     "@google/genai": ["@google/genai@3.12.0", "", { "dependencies": { "google-auth-library": "^10.3.0", "p-retry": "^4.6.2", "protobufjs": "^7.6.5", "ws": "^8.21.0" }, "peerDependencies": { "@modelcontextprotocol/sdk": "^1.25.2" }, "optionalPeers": ["@modelcontextprotocol/sdk"] }, "sha512-q3R6b2ROsL2NBT+JJkYwGdLPgrdozU9JX7qZXBfjwKWX6M6+zLI7P37etxrbR9EIHOo9UR0+kVyrIrPUq/virg=="],
@@ -68,6 +76,8 @@
     "@ps/shared": ["@ps/shared@workspace:packages/shared"],
 
     "@ps/storage": ["@ps/storage@workspace:packages/storage"],
+
+    "@ps/tts-worker": ["@ps/tts-worker@workspace:workers/tts"],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 

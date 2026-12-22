@@ -1,0 +1,37 @@
+[project]
+name = "tts-service"
+version = "0.1.0"
+description = "Kokoro text-to-speech with word timings for PaperSpeedrun"
+requires-python = "==3.12.*"
+dependencies = [
+    # spaCy model misaki (Kokoro's phonemizer) uses; installed here instead of
+    # downloaded at runtime, which needs pip.
+    "en-core-web-sm",
+    "fastapi",
+    "kokoro",
+    "numpy",
+    "torch",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["httpx", "pytest"]
+
+# CPU-only PyTorch: what the cloud workers will run, and far smaller than the CUDA build.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv]
+package = false
+# misaki[en] requires spacy-curated-transformers, which is only needed for spaCy's
+# transformer models (unused here) and breaks on PyTorch >= 2.16 (no torch.jit.script).
+override-dependencies = ["spacy-curated-transformers; sys_platform == 'never'"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
