@@ -1,0 +1,11 @@
+{
+  "name": "@ps/fetch-worker",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@ps/shared": "workspace:*",
+    "@ps/storage": "workspace:*",
+    "fast-xml-parser": "^5.12.1"
+  }
+}

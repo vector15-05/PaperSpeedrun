@@ -1,0 +1,13 @@
+Claude.md
+
+# dependencies
+node_modules/
+.venv/
+__pycache__/
+
+# local config and secrets
+.env
+
+# pipeline output and large local assets
+.data/
+assets/gameplay/
