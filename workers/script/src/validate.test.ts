@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { checkDraft, estimateSeconds, WORDS_PER_SECOND } from "./validate.ts";
+import { checkDraft, estimateSeconds, WORDS_PER_SECOND_AT_1X, wordRange } from "./validate.ts";
 
 const words = (n: number) => Array.from({ length: n }, () => "word").join(" ");
 
@@ -75,5 +75,31 @@ describe("checkDraft", () => {
 
 test("estimateSeconds uses the speaking rate", () => {
   const script = { segments: [{ id: 0, text: words(150), figure: null }] };
-  expect(estimateSeconds(script)).toBe(150 / WORDS_PER_SECOND);
+  expect(estimateSeconds(script, WORDS_PER_SECOND_AT_1X)).toBe(150 / WORDS_PER_SECOND_AT_1X);
+});
+
+test("wordRange scales with speaking speed", () => {
+  expect(wordRange(2.18)).toEqual({ min: 130, max: 200 });
+  expect(wordRange(2.18 * 1.2)).toEqual({ min: 160, max: 240 });
+});
+
+test("a faster voice accepts a longer script", () => {
+  const long = JSON.stringify(draft(8, 232));
+  expect(checkDraft(long, "x", [], 2.18).ok).toBe(false);
+  expect(checkDraft(long, "x", [], 2.18 * 1.2).ok).toBe(true);
+});
+
+test("rejects narration that points at the figure", () => {
+  const pointing = draft(8, 180, ["fig1", "fig3"]);
+  pointing.segments[0]!.text += " This diagram shows the model.";
+  pointing.segments[1]!.text += " It is seen here on the right.";
+  const result = check(pointing);
+  expect(result.ok).toBe(false);
+  if (!result.ok) {
+    expect(result.problems).toEqual([
+      `Segment 0 points at the figure ("This diagram"); describe the idea itself instead.`,
+      `Segment 1 points at the figure ("seen here"); describe the idea itself instead.`,
+      `Segment 1 points at the figure ("on the right"); describe the idea itself instead.`,
+    ]);
+  }
 });

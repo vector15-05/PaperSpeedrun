@@ -2,8 +2,10 @@ import type { Figure, PaperMetadata } from "@ps/shared";
 
 const SYSTEM_PROMPT_FILE = new URL("../prompts/system.md", import.meta.url);
 
-export async function loadSystemPrompt(): Promise<string> {
-  return Bun.file(SYSTEM_PROMPT_FILE).text();
+/** The system prompt, with the word range for the current speaking rate filled in. */
+export async function loadSystemPrompt(words: { min: number; max: number }): Promise<string> {
+  const template = await Bun.file(SYSTEM_PROMPT_FILE).text();
+  return template.replaceAll("{{minWords}}", String(words.min)).replaceAll("{{maxWords}}", String(words.max));
 }
 
 /** The text that goes with the PDF: which paper this is and which figures can be shown. */
