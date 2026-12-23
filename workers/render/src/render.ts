@@ -22,6 +22,8 @@ const FONT_FILES = { bold: "Montserrat-ExtraBold.ttf", regular: "Montserrat-Semi
 /** The family name libass looks up in the fonts folder. */
 const CAPTION_FONT = "Montserrat ExtraBold";
 const ENCODE_TIMEOUT_MS = 20 * 60_000;
+/** The upper end of the 60-90 s target (Claude.md section 5). */
+const MAX_REEL_SECONDS = 90;
 
 export interface RenderResult {
   durationSeconds: number;
@@ -56,6 +58,9 @@ export async function runRender(input: string, storage: Storage = createStorage(
   const { GAMEPLAY_DIR, FONTS_DIR } = loadConfig();
 
   const durationSeconds = Math.round((timings.durationSeconds + END_SECONDS) * 1000) / 1000;
+  if (durationSeconds > MAX_REEL_SECONDS) {
+    log(`warning: the reel will be ${durationSeconds} s, over ${MAX_REEL_SECONDS} s; rerun the script stage for a shorter script`);
+  }
   const clip = await pickClip(GAMEPLAY_DIR, durationSeconds);
   log(`gameplay: ${path.basename(clip.path)} from ${clip.start.toFixed(1)} s${clip.loop ? " (looped)" : ""}`);
 

@@ -2,12 +2,24 @@ import { Script, type Script as ScriptType } from "@ps/shared";
 
 // S-3/S-4/S-5: checks on Gemini's output before it is accepted.
 
-/** Kokoro's af_heart voice at speed 1.0, measured: 2.18 words/s. Scale by TTS_SPEED. */
-export const WORDS_PER_SECOND_AT_1X = 2.18;
+/**
+ * Speaking rate for planning, at speed 1.0; scaled by TTS_SPEED. Kokoro's
+ * af_heart measured 1.9-2.2 words/s depending on the text (numbers and technical
+ * terms are slower), so this sits at the slow end: a slow text must still fit.
+ */
+export const WORDS_PER_SECOND_AT_1X = 2.0;
 export const TARGET_SECONDS = 75;
-/** Wider than the 60-90 s target: the estimate is rough, and reels must stay under 120 s. */
-const MIN_SECONDS = 50;
-const MAX_SECONDS = 100;
+/**
+ * Seconds of speech the prompt asks for. The reel adds about 0.3 s of pause per
+ * segment and a 2.5 s end card, so this gives reels of roughly 63-84 s.
+ */
+const SPEECH_SECONDS = { min: 62, max: 75 };
+/**
+ * What the check accepts, a little wider than the prompt asks for. The maximum
+ * keeps the reel under 90 s even when the voice reads slower than planned.
+ */
+const MIN_SECONDS = 55;
+const MAX_SECONDS = 78;
 const MAX_TITLE_CHARS = 70;
 
 /** What Gemini returns: the script without the fields the code fills in. */
@@ -27,10 +39,13 @@ export function estimateSeconds(script: Pick<ScriptType, "segments">, wordsPerSe
   return words / wordsPerSecond;
 }
 
-/** How many words fill the 60-90 s target at this speaking rate, rounded to tens. */
+/** How many words to ask for at this speaking rate, rounded to tens. */
 export function wordRange(wordsPerSecond: number): { min: number; max: number } {
   const roundTen = (n: number) => Math.round(n / 10) * 10;
-  return { min: roundTen(60 * wordsPerSecond), max: roundTen(90 * wordsPerSecond) };
+  return {
+    min: roundTen(SPEECH_SECONDS.min * wordsPerSecond),
+    max: roundTen(SPEECH_SECONDS.max * wordsPerSecond),
+  };
 }
 
 // LaTeX or citation leftovers that a TTS voice would read out literally.

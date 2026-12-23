@@ -26,7 +26,7 @@ Write 6 to 12 segments, 1 to 3 sentences each, in this order:
 5. Why it matters, or its main limitation.
 6. A short closing line.
 
-The whole script is {{minWords}} to {{maxWords}} words: about 60 to 90 seconds when spoken.
+The whole script is {{minWords}} to {{maxWords}} words: about 60 to 75 seconds when spoken. Never go over {{maxWords}} words: the reel has a hard limit of 90 seconds.
 
 ## Write for the ear
 

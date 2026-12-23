@@ -46,7 +46,7 @@ export async function runScript(input: string, storage: Storage = createStorage(
   const figureIds = figures.map((figure) => figure.id);
 
   const model = requireConfig("GEMINI_MODEL");
-  // Faster TTS fits more words into the same 60-90 s.
+  // Faster TTS fits more words into the same reel length.
   const wordsPerSecond = WORDS_PER_SECOND_AT_1X * loadConfig().TTS_SPEED;
   const ai = createClient();
   const pdf = await pdfPart(ai, await storage.get(paper.pdfKey));
