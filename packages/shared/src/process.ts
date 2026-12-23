@@ -1,9 +1,9 @@
 /** Run an external tool (ffmpeg, ImageMagick, ...) and fail with its stderr if it fails. */
 export async function runCommand(
   cmd: string[],
-  { timeoutMs = 60_000 }: { timeoutMs?: number } = {},
+  { timeoutMs = 60_000, cwd }: { timeoutMs?: number; cwd?: string } = {},
 ): Promise<{ stdout: string; stderr: string }> {
-  const proc = Bun.spawn(cmd, { stdout: "pipe", stderr: "pipe", timeout: timeoutMs });
+  const proc = Bun.spawn(cmd, { stdout: "pipe", stderr: "pipe", timeout: timeoutMs, cwd });
   const [code, stdout, stderr] = await Promise.all([
     proc.exited,
     new Response(proc.stdout).text(),

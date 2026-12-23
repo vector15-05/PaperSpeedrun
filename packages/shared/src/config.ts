@@ -10,6 +10,10 @@ const Env = z.object({
   TTS_VOICE: z.string().min(1).optional(),
   /** Speaking speed: 1 is Kokoro's normal pace. The script stage sizes scripts to match. */
   TTS_SPEED: z.coerce.number().min(0.5).max(2).default(1.2),
+  /** Folder of gameplay clips (.mp4, .mkv, .mov, .webm) for the render stage. */
+  GAMEPLAY_DIR: z.string().min(1).default("assets/gameplay"),
+  /** Folder with the caption and card fonts. */
+  FONTS_DIR: z.string().min(1).default("assets/fonts"),
   GEMINI_API_KEY: z.string().min(1).optional(),
   GEMINI_MODEL: z.string().min(1).optional(),
 });

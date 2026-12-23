@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "types": ["bun"]
   },
-  "include": ["apps", "packages", "workers"]
+  "include": ["apps", "packages", "workers", "scripts"]
 }
