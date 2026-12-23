@@ -4,6 +4,14 @@
   "workspaces": {
     "": {
       "name": "paper-speedrun",
+      "dependencies": {
+        "@ps/fetch-worker": "workspace:*",
+        "@ps/render-worker": "workspace:*",
+        "@ps/script-worker": "workspace:*",
+        "@ps/shared": "workspace:*",
+        "@ps/storage": "workspace:*",
+        "@ps/tts-worker": "workspace:*",
+      },
       "devDependencies": {
         "@types/bun": "^1.5.0",
         "typescript": "^7.1.2",
@@ -29,12 +37,28 @@
         "fast-xml-parser": "^5.12.1",
       },
     },
+    "workers/render": {
+      "name": "@ps/render-worker",
+      "dependencies": {
+        "@ps/shared": "workspace:*",
+        "@ps/storage": "workspace:*",
+        "zod": "^4.6.7",
+      },
+    },
     "workers/script": {
       "name": "@ps/script-worker",
       "dependencies": {
         "@google/genai": "^3.12.0",
         "@ps/shared": "workspace:*",
         "@ps/storage": "workspace:*",
+      },
+    },
+    "workers/tts": {
+      "name": "@ps/tts-worker",
+      "dependencies": {
+        "@ps/shared": "workspace:*",
+        "@ps/storage": "workspace:*",
+        "zod": "^4.6.7",
       },
     },
   },
@@ -63,11 +87,15 @@
 
     "@ps/fetch-worker": ["@ps/fetch-worker@workspace:workers/fetch"],
 
+    "@ps/render-worker": ["@ps/render-worker@workspace:workers/render"],
+
     "@ps/script-worker": ["@ps/script-worker@workspace:workers/script"],
 
     "@ps/shared": ["@ps/shared@workspace:packages/shared"],
 
     "@ps/storage": ["@ps/storage@workspace:packages/storage"],
+
+    "@ps/tts-worker": ["@ps/tts-worker@workspace:workers/tts"],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 

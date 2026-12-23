@@ -1,0 +1,11 @@
+{
+  "name": "@ps/render-worker",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@ps/shared": "workspace:*",
+    "@ps/storage": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}

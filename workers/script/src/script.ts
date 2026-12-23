@@ -1,6 +1,7 @@
 import type { Content } from "@google/genai";
 import {
   FigureManifest,
+  loadConfig,
   PaperMetadata,
   parseArxivId,
   requireConfig,
@@ -9,7 +10,7 @@ import {
 import { createStorage, getJson, putJson, stageKey, type Storage } from "@ps/storage";
 import { addUsage, createClient, pdfPart, type Usage, withRetry } from "./gemini.ts";
 import { buildUserPrompt, loadSystemPrompt, responseSchema } from "./prompt.ts";
-import { checkDraft, estimateSeconds } from "./validate.ts";
+import { checkDraft, estimateSeconds, WORDS_PER_SECOND_AT_1X, wordRange } from "./validate.ts";
 
 /** S-3: the first try plus up to 2 retries. */
 const MAX_ATTEMPTS = 3;
@@ -45,10 +46,12 @@ export async function runScript(input: string, storage: Storage = createStorage(
   const figureIds = figures.map((figure) => figure.id);
 
   const model = requireConfig("GEMINI_MODEL");
+  // Faster TTS fits more words into the same reel length.
+  const wordsPerSecond = WORDS_PER_SECOND_AT_1X * loadConfig().TTS_SPEED;
   const ai = createClient();
   const pdf = await pdfPart(ai, await storage.get(paper.pdfKey));
   const config = {
-    systemInstruction: await loadSystemPrompt(),
+    systemInstruction: await loadSystemPrompt(wordRange(wordsPerSecond)),
     responseMimeType: "application/json",
     responseJsonSchema: responseSchema(figureIds),
   };
@@ -72,7 +75,7 @@ export async function runScript(input: string, storage: Storage = createStorage(
 
       const raw = response.text ?? "";
       const checked = raw
-        ? checkDraft(raw, paper.arxivId, figureIds)
+        ? checkDraft(raw, paper.arxivId, figureIds, wordsPerSecond)
         : {
             ok: false as const,
             problems: [`Empty response (finish reason: ${response.candidates?.[0]?.finishReason ?? "unknown"}).`],
@@ -82,7 +85,7 @@ export async function runScript(input: string, storage: Storage = createStorage(
         const result: ScriptResult = {
           script: checked.script,
           attempts: attempt,
-          estimatedSeconds: Math.round(estimateSeconds(checked.script)),
+          estimatedSeconds: Math.round(estimateSeconds(checked.script, wordsPerSecond)),
           usage,
         };
         const scriptDir = stageKey(paper.arxivId, "script");

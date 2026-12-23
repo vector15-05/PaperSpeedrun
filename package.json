@@ -2,12 +2,28 @@
   "name": "paper-speedrun",
   "private": true,
   "type": "module",
-  "workspaces": ["apps/*", "packages/*", "workers/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "workers/*"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "bun test",
+    "make-reel": "bun scripts/make-reel.ts",
     "stage:fetch": "bun workers/fetch/src/main.ts",
-    "stage:script": "bun workers/script/src/main.ts"
+    "stage:script": "bun workers/script/src/main.ts",
+    "stage:tts": "bun workers/tts/src/main.ts",
+    "stage:render": "bun workers/render/src/main.ts",
+    "tts-service": "cd services/tts-service && uv run uvicorn app:app --host 127.0.0.1 --port 8000"
+  },
+  "dependencies": {
+    "@ps/fetch-worker": "workspace:*",
+    "@ps/render-worker": "workspace:*",
+    "@ps/script-worker": "workspace:*",
+    "@ps/shared": "workspace:*",
+    "@ps/storage": "workspace:*",
+    "@ps/tts-worker": "workspace:*"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",

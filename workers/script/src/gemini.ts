@@ -34,10 +34,16 @@ export async function withRetry<T>(
       const status = error instanceof ApiError ? error.status : undefined;
       const timedOut = signal.aborted;
       const retryable = timedOut || (status !== undefined && RETRYABLE_STATUS.has(status));
-      if (!retryable || attempt >= MAX_CALL_ATTEMPTS) throw error;
+      const reason = timedOut ? `no answer after ${CALL_TIMEOUT_MS / 1000} s` : `Gemini returned ${status}`;
+      if (!retryable) throw error;
+      if (attempt >= MAX_CALL_ATTEMPTS) {
+        const hint = status === 429 ? "the API quota is used up" : "Gemini is overloaded";
+        throw new Error(`Gave up after ${attempt} attempts (last: ${reason}); ${hint}, try again in a few minutes.`, {
+          cause: error,
+        });
+      }
 
       const delay = Math.round(4_000 * 2 ** (attempt - 1) * (0.75 + Math.random() / 2));
-      const reason = timedOut ? `no answer after ${CALL_TIMEOUT_MS / 1000} s` : `Gemini returned ${status}`;
       log(`${reason}; retrying in ${(delay / 1000).toFixed(1)} s`);
       await Bun.sleep(delay);
     }

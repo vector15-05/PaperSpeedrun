@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { checkDraft, estimateSeconds, WORDS_PER_SECOND } from "./validate.ts";
+import { checkDraft, estimateSeconds, WORDS_PER_SECOND_AT_1X, wordRange } from "./validate.ts";
 
 const words = (n: number) => Array.from({ length: n }, () => "word").join(" ");
 
 /** A draft of `segments` segments totalling about `totalWords` words. */
-function draft(segments = 8, totalWords = 180, figures: (string | null)[] = []) {
+function draft(segments = 8, totalWords = 136, figures: (string | null)[] = []) {
   return {
     title: "Attention is all it takes",
     segments: Array.from({ length: segments }, (_, i) => ({
@@ -19,7 +19,7 @@ const check = (value: unknown, figureIds = ["fig1", "fig3"]) =>
 
 describe("checkDraft", () => {
   test("accepts a good draft and fills in ids, arxivId and targetSeconds", () => {
-    const result = check(draft(8, 184, ["fig1", null, "fig3"]));
+    const result = check(draft(8, 136, ["fig1", null, "fig3"]));
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.script.arxivId).toBe("1706.03762");
@@ -33,13 +33,13 @@ describe("checkDraft", () => {
   });
 
   test("rejects too few segments", () => {
-    const result = check(draft(4, 180));
+    const result = check(draft(4, 136));
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.problems.join()).toContain("segments");
   });
 
   test("rejects figures that were not extracted", () => {
-    const result = check(draft(8, 180, ["fig2"]));
+    const result = check(draft(8, 136, ["fig2"]));
     expect(result).toEqual({
       ok: false,
       problems: [`Segment 0 uses figure "fig2", which does not exist. Use one of: fig1, fig3, or null.`],
@@ -47,7 +47,7 @@ describe("checkDraft", () => {
   });
 
   test("rejects LaTeX, citations and URLs", () => {
-    const bad = draft(8, 180);
+    const bad = draft(8, 136);
     bad.segments[1]!.text += " with $O(n^2)$ cost";
     bad.segments[2]!.text += " as shown before [12, 14].";
     bad.segments[3]!.text += " see https://example.com";
@@ -62,9 +62,12 @@ describe("checkDraft", () => {
     }
   });
 
-  test("rejects scripts far outside 60-90 seconds", () => {
-    expect(check(draft(8, 80)).ok).toBe(false);
-    expect(check(draft(8, 300)).ok).toBe(false);
+  test("rejects scripts too short or long enough to push the reel past 90 s", () => {
+    // At 2.0 words/s the check accepts 110-156 words.
+    expect(check(draft(8, 104)).ok).toBe(false);
+    expect(check(draft(8, 112)).ok).toBe(true);
+    expect(check(draft(8, 152)).ok).toBe(true);
+    expect(check(draft(8, 160)).ok).toBe(false);
   });
 
   test("rejects a long title", () => {
@@ -75,5 +78,31 @@ describe("checkDraft", () => {
 
 test("estimateSeconds uses the speaking rate", () => {
   const script = { segments: [{ id: 0, text: words(150), figure: null }] };
-  expect(estimateSeconds(script)).toBe(150 / WORDS_PER_SECOND);
+  expect(estimateSeconds(script, WORDS_PER_SECOND_AT_1X)).toBe(150 / WORDS_PER_SECOND_AT_1X);
+});
+
+test("wordRange scales with speaking speed", () => {
+  expect(wordRange(2.0)).toEqual({ min: 120, max: 150 });
+  expect(wordRange(2.0 * 1.2)).toEqual({ min: 150, max: 180 });
+});
+
+test("a faster voice accepts a longer script", () => {
+  const long = JSON.stringify(draft(8, 176));
+  expect(checkDraft(long, "x", [], 2.0).ok).toBe(false);
+  expect(checkDraft(long, "x", [], 2.0 * 1.2).ok).toBe(true);
+});
+
+test("rejects narration that points at the figure", () => {
+  const pointing = draft(8, 136, ["fig1", "fig3"]);
+  pointing.segments[0]!.text += " This diagram shows the model.";
+  pointing.segments[1]!.text += " It is seen here on the right.";
+  const result = check(pointing);
+  expect(result.ok).toBe(false);
+  if (!result.ok) {
+    expect(result.problems).toEqual([
+      `Segment 0 points at the figure ("This diagram"); describe the idea itself instead.`,
+      `Segment 1 points at the figure ("seen here"); describe the idea itself instead.`,
+      `Segment 1 points at the figure ("on the right"); describe the idea itself instead.`,
+    ]);
+  }
 });

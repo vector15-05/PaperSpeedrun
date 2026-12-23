@@ -1,4 +1,5 @@
 import path from "node:path";
+import { runCommand as run } from "@ps/shared";
 
 // F-5: turn figure files (PDF, EPS, PNG, JPG) into one PNG per figure.
 // PDF -> pdftoppm, EPS -> Ghostscript, resize and multi-panel layout -> ImageMagick.
@@ -12,15 +13,6 @@ export const CARD_ASPECT = 16 / 9;
 
 // Transparent figures get a white background (Claude.md section 5).
 const FLATTEN = ["-background", "white", "-alpha", "remove", "-alpha", "off"];
-
-async function run(cmd: string[]): Promise<void> {
-  const proc = Bun.spawn(cmd, { stdout: "ignore", stderr: "pipe", timeout: 60_000 });
-  const [code, stderr] = await Promise.all([proc.exited, new Response(proc.stderr).text()]);
-  if (code !== 0) {
-    const reason = proc.signalCode ? `killed (${proc.signalCode})` : `exit ${code}`;
-    throw new Error(`${cmd[0]} failed, ${reason}: ${stderr.trim().slice(-300)}`);
-  }
-}
 
 /** ImageMagick picks a decoder from file contents; name it explicitly for untrusted files. */
 function decoder(file: string): string {

@@ -2,12 +2,24 @@ import { Script, type Script as ScriptType } from "@ps/shared";
 
 // S-3/S-4/S-5: checks on Gemini's output before it is accepted.
 
-/** Speaking rate used to estimate length before TTS (about 150 words a minute). */
-export const WORDS_PER_SECOND = 2.5;
+/**
+ * Speaking rate for planning, at speed 1.0; scaled by TTS_SPEED. Kokoro's
+ * af_heart measured 1.9-2.2 words/s depending on the text (numbers and technical
+ * terms are slower), so this sits at the slow end: a slow text must still fit.
+ */
+export const WORDS_PER_SECOND_AT_1X = 2.0;
 export const TARGET_SECONDS = 75;
-/** Wider than the 60-90 s target: the estimate is rough, and reels must stay under 120 s. */
-const MIN_SECONDS = 50;
-const MAX_SECONDS = 100;
+/**
+ * Seconds of speech the prompt asks for. The reel adds about 0.3 s of pause per
+ * segment and a 2.5 s end card, so this gives reels of roughly 63-84 s.
+ */
+const SPEECH_SECONDS = { min: 62, max: 75 };
+/**
+ * What the check accepts, a little wider than the prompt asks for. The maximum
+ * keeps the reel under 90 s even when the voice reads slower than planned.
+ */
+const MIN_SECONDS = 55;
+const MAX_SECONDS = 78;
 const MAX_TITLE_CHARS = 70;
 
 /** What Gemini returns: the script without the fields the code fills in. */
@@ -22,9 +34,18 @@ export function wordCount(text: string): number {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
-export function estimateSeconds(script: Pick<ScriptType, "segments">): number {
+export function estimateSeconds(script: Pick<ScriptType, "segments">, wordsPerSecond: number): number {
   const words = script.segments.reduce((sum, segment) => sum + wordCount(segment.text), 0);
-  return words / WORDS_PER_SECOND;
+  return words / wordsPerSecond;
+}
+
+/** How many words to ask for at this speaking rate, rounded to tens. */
+export function wordRange(wordsPerSecond: number): { min: number; max: number } {
+  const roundTen = (n: number) => Math.round(n / 10) * 10;
+  return {
+    min: roundTen(SPEECH_SECONDS.min * wordsPerSecond),
+    max: roundTen(SPEECH_SECONDS.max * wordsPerSecond),
+  };
 }
 
 // LaTeX or citation leftovers that a TTS voice would read out literally.
@@ -34,8 +55,22 @@ const NOT_SPEAKABLE: [RegExp, string][] = [
   [/https?:\/\/|www\./, "a URL"],
 ];
 
+// The figure appears on screen by itself; narration that points at it ("seen here
+// on the right", "this visualization") only adds filler.
+const POINTS_AT_FIGURE: RegExp[] = [
+  /\b(?:this|these)\s+(?:diagram|figure|plot|chart|graph|visuali[sz]ation|image|panel|illustration|picture)s?\b/i,
+  /\b(?:seen|shown|pictured|depicted|illustrated|visible)\s+(?:here|above|below)\b/i,
+  /\b(?:you\s+can\s+see|look\s+at)\b/i,
+  /\bon\s+the\s+(?:left|right)\b/i,
+];
+
 /** Turn Gemini's raw JSON text into a validated Script, or a list of problems to send back. */
-export function checkDraft(raw: string, arxivId: string, figureIds: string[]): Checked {
+export function checkDraft(
+  raw: string,
+  arxivId: string,
+  figureIds: string[],
+  wordsPerSecond = WORDS_PER_SECOND_AT_1X,
+): Checked {
   let draft: DraftScript;
   try {
     draft = JSON.parse(raw) as DraftScript;
@@ -75,12 +110,21 @@ export function checkDraft(raw: string, arxivId: string, figureIds: string[]): C
     for (const [pattern, what] of NOT_SPEAKABLE) {
       if (pattern.test(segment.text)) problems.push(`Segment ${segment.id} contains ${what}.`);
     }
+    for (const pattern of POINTS_AT_FIGURE) {
+      const match = segment.text.match(pattern);
+      if (match) {
+        problems.push(`Segment ${segment.id} points at the figure ("${match[0]}"); describe the idea itself instead.`);
+      }
+    }
   }
 
-  const seconds = estimateSeconds(script);
+  const seconds = estimateSeconds(script, wordsPerSecond);
   if (seconds < MIN_SECONDS || seconds > MAX_SECONDS) {
-    const words = Math.round(seconds * WORDS_PER_SECOND);
-    problems.push(`The script is ${words} words (about ${Math.round(seconds)} s); it must be 150 to 220 words.`);
+    const words = Math.round(seconds * wordsPerSecond);
+    const range = wordRange(wordsPerSecond);
+    problems.push(
+      `The script is ${words} words (about ${Math.round(seconds)} s); it must be ${range.min} to ${range.max} words.`,
+    );
   }
 
   return problems.length ? { ok: false, problems } : { ok: true, script };
