@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { firstStageToRun, isStageName, STAGES } from "./plan.ts";
+import { firstStageToRun, isStageName, STAGES, stagesAfter } from "./plan.ts";
 
 test("runs from the first unfinished stage", () => {
   expect(firstStageToRun([false, false, false, false])).toBe(0);
@@ -17,6 +17,11 @@ test("--from reruns that stage and everything after it", () => {
   expect(firstStageToRun([true, true, true, true], "fetch")).toBe(0);
   // An earlier missing stage still comes first.
   expect(firstStageToRun([true, false, false, false], "render")).toBe(1);
+});
+
+test("stagesAfter lists the stages made from a stage's outputs", () => {
+  expect(stagesAfter("script")).toEqual(["tts", "render"]);
+  expect(stagesAfter("render")).toEqual([]);
 });
 
 test("isStageName accepts only real stages", () => {
