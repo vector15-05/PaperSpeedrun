@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { ErrorResponse, SubmitResponse } from "@ps/api/types";
+import { ArrowIcon } from "@/components/icons";
 
 // Submit a paper: go to its reel if it already has one, otherwise to its job page.
 
@@ -47,7 +48,7 @@ export function SubmitForm() {
           name="paper"
           value={paper}
           onChange={(event) => setPaper(event.target.value)}
-          placeholder="2305.18290 or https://arxiv.org/abs/2305.18290"
+          placeholder="arXiv ID or link, e.g. 2305.18290"
           autoComplete="off"
           spellCheck={false}
           maxLength={300}
@@ -55,7 +56,11 @@ export function SubmitForm() {
           disabled={pending}
         />
         <button type="submit" disabled={pending || !paper.trim()}>
-          {pending ? "Starting…" : "Make the reel"}
+          {pending ? "Starting…" : (
+            <>
+              Make the reel <ArrowIcon />
+            </>
+          )}
         </button>
       </div>
       {error && (

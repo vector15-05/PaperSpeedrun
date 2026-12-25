@@ -77,10 +77,22 @@ export function JobProgress({ initial }: { initial: JobResponse }) {
   }, [job.status, job.reelId, router]);
 
   const states = stageStates(job);
+  // Done stages count fully, the running one half.
+  const progress = (states.filter((x) => x === "done").length + states.filter((x) => x === "running").length * 0.5) / STAGES.length;
 
   return (
     <div className="job">
       <h1>{HEADINGS[job.status] ?? "Making your reel"}</h1>
+      <div
+        className={`progress${job.status === "failed" ? " progress-failed" : ""}`}
+        role="progressbar"
+        aria-label="Progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(progress * 100)}
+      >
+        <span style={{ width: `${progress * 100}%` }} />
+      </div>
       <ol className="stages">
         {STAGES.map((stage, i) => (
           <li key={stage.status} className={`stage stage-${states[i]}`}>

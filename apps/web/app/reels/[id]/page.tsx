@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import { getReel as fetchReel } from "@/lib/api";
 import { formatDate, formatDuration, licenseLabel } from "@/lib/format";
 
@@ -28,6 +29,7 @@ export default async function ReelPage({ params }: Props) {
   return (
     <article className="reel-page">
       <div className="player">
+        <div className="player-glow" aria-hidden />
         <video
           src={reel.videoUrl}
           poster={reel.thumbnailUrl}
@@ -38,7 +40,7 @@ export default async function ReelPage({ params }: Props) {
         />
       </div>
 
-      <div className="reel-info">
+      <SpotlightCard className="reel-info" spotlightColor="#8fd16a" intensity={0.08} spotlightSize={420} proximity={0}>
         <p className="eyebrow">
           arXiv {reel.arxivId} · {formatDuration(reel.durationSeconds)}
         </p>
@@ -56,7 +58,7 @@ export default async function ReelPage({ params }: Props) {
 
         <div className="callout">
           <p>
-            <strong>The script was written by AI</strong> from the paper and can misstate results. Treat it as a
+            <strong>Written by AI.</strong> The script was generated from the paper and can misstate results. Treat it as a
             pointer to the paper, not a substitute.
           </p>
         </div>
@@ -72,7 +74,8 @@ export default async function ReelPage({ params }: Props) {
             <ul className="issues">
               {reel.knownIssues.map((issue) => (
                 <li key={issue.quote}>
-                  <q>{issue.quote}</q> <span className={`verdict verdict-${issue.verdict}`}>{issue.verdict}</span>
+                  <span className={`verdict verdict-${issue.verdict}`}>{issue.verdict}</span>
+                  <q>{issue.quote}</q>
                   <p>{issue.note}</p>
                 </li>
               ))}
@@ -102,9 +105,9 @@ export default async function ReelPage({ params }: Props) {
         </dl>
 
         <p>
-          <Link href="/">← All reels</Link>
+          <Link href="/#gallery">← All reels</Link>
         </p>
-      </div>
+      </SpotlightCard>
     </article>
   );
 }
