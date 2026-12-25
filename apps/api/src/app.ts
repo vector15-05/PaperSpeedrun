@@ -54,9 +54,13 @@ class HttpError extends Error {
   }
 }
 
-/** A salted hash of the client's IP: enough to rate-limit, without storing the IP. */
+/**
+ * A salted hash of the client's IP: enough to rate-limit, without storing the IP.
+ * IPv4 addresses can arrive IPv6-mapped (::ffff:1.2.3.4); both forms count as one.
+ */
 export function hashIp(ip: string, salt: string): string {
-  return createHmac("sha256", salt).update(ip).digest("hex").slice(0, 32);
+  const normalized = ip.replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/i, "");
+  return createHmac("sha256", salt).update(normalized).digest("hex").slice(0, 32);
 }
 
 export function createApp(deps: ApiDeps) {

@@ -1,0 +1,14 @@
+{
+  "1706.03762": [
+    {
+      "quote": "delivering higher quality across translation and parsing",
+      "verdict": "distorted",
+      "note": "On English constituency parsing the Transformer beat most earlier models, not all of them."
+    },
+    {
+      "quote": "This shift to pure attention laid the foundation for modern language models.",
+      "verdict": "unsupported",
+      "note": "The paper doesn't say this. It may be true in hindsight, but it isn't a finding of the paper."
+    }
+  ]
+}

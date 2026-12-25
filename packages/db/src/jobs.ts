@@ -1,7 +1,7 @@
-import { eq, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import type { PaperMetadata } from "@ps/shared";
 import type { Db } from "./client.ts";
-import { jobs, papers, reels, type Job, type JobStatus } from "./schema.ts";
+import { jobs, papers, reels, type Job, type JobStatus, type KnownIssue } from "./schema.ts";
 
 // The writes the pipeline makes as a job moves through the stages.
 
@@ -68,5 +68,43 @@ export async function finishJob(
       .update(jobs)
       .set({ status: "done", currentStage: null, error: null, updatedAt: sql`now()`, finishedAt: sql`now()` })
       .where(eq(jobs.id, id));
+  });
+}
+
+/**
+ * Record a reel that was rendered outside the queue (by make-reel), as a
+ * finished job. Running it again for the same files updates the reel instead
+ * of adding another. Returns the reel's ID.
+ */
+export async function importReel(
+  db: Db,
+  reel: Omit<typeof reels.$inferInsert, "id" | "jobId" | "createdAt"> & { knownIssues: KnownIssue[] },
+): Promise<{ id: string; created: boolean }> {
+  return db.transaction(async (tx) => {
+    const [existing] = await tx
+      .select({ id: reels.id })
+      .from(reels)
+      .where(and(eq(reels.arxivId, reel.arxivId), eq(reels.videoKey, reel.videoKey)));
+    if (existing) {
+      await tx
+        .update(reels)
+        .set({
+          thumbnailKey: reel.thumbnailKey,
+          durationSeconds: reel.durationSeconds,
+          sizeBytes: reel.sizeBytes,
+          knownIssues: reel.knownIssues,
+        })
+        .where(eq(reels.id, existing.id));
+      return { id: existing.id, created: false };
+    }
+    const [job] = await tx
+      .insert(jobs)
+      .values({ arxivId: reel.arxivId, status: "done", attempts: 1, finishedAt: sql`now()` })
+      .returning({ id: jobs.id });
+    const [created] = await tx
+      .insert(reels)
+      .values({ ...reel, jobId: job!.id })
+      .returning({ id: reels.id });
+    return { id: created!.id, created: true };
   });
 }

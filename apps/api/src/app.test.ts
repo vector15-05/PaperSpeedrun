@@ -317,6 +317,11 @@ test("health and unknown routes", async () => {
   expect(await json(res)).toEqual({ error: "Not found" });
 });
 
+test("an IPv4 address and its IPv6-mapped form hash the same", () => {
+  expect(hashIp("::ffff:172.22.0.1", "salt")).toBe(hashIp("172.22.0.1", "salt"));
+  expect(hashIp("::ffff:abcd", "salt")).not.toBe(hashIp("abcd", "salt"));
+});
+
 describe("inGallery", () => {
   test.each([
     [CC_BY, true],
