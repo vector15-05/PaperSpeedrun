@@ -19,3 +19,6 @@ apps/web/next-env.d.ts
 
 # local Claude Code skills (third-party, installed by uipro)
 .claude/
+
+# private deployment notes
+deploy/RUNBOOK.md
