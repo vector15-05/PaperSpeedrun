@@ -1,0 +1,16 @@
+{
+  "name": "@ps/runner",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@ps/db": "workspace:*",
+    "@ps/fetch-worker": "workspace:*",
+    "@ps/queue": "workspace:*",
+    "@ps/render-worker": "workspace:*",
+    "@ps/script-worker": "workspace:*",
+    "@ps/shared": "workspace:*",
+    "@ps/storage": "workspace:*",
+    "@ps/tts-worker": "workspace:*"
+  }
+}

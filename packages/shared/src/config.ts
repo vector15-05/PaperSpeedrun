@@ -14,6 +14,10 @@ const Env = z.object({
   GAMEPLAY_DIR: z.string().min(1).default("assets/gameplay"),
   /** Folder with the caption and card fonts. */
   FONTS_DIR: z.string().min(1).default("assets/fonts"),
+  /** Postgres, for job status and the reel gallery (queued mode only). */
+  DATABASE_URL: z.string().min(1).optional(),
+  /** Redis, for the BullMQ stage queues (queued mode only). */
+  REDIS_URL: z.string().min(1).optional(),
   GEMINI_API_KEY: z.string().min(1).optional(),
   GEMINI_MODEL: z.string().min(1).optional(),
 });

@@ -13,6 +13,9 @@ WORKDIR /app
 COPY package.json bun.lock ./
 COPY packages/shared/package.json packages/shared/
 COPY packages/storage/package.json packages/storage/
+COPY packages/db/package.json packages/db/
+COPY packages/queue/package.json packages/queue/
+COPY workers/runner/package.json workers/runner/
 COPY workers/fetch/package.json workers/fetch/
 COPY workers/script/package.json workers/script/
 COPY workers/tts/package.json workers/tts/
@@ -44,6 +47,6 @@ ENV NODE_ENV=production \
 
 USER bun
 
-# `docker compose run worker make-reel <id>` runs `bun run make-reel <id>`.
+# `bun run <script>`: e.g. `worker fetch` (queue worker), `make-reel <id>`, `db:migrate`.
 ENTRYPOINT ["bun", "run"]
 CMD ["make-reel"]
