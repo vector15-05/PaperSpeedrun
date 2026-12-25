@@ -16,3 +16,6 @@ assets/gameplay/
 .next/
 apps/web/next-env.d.ts
 *.tsbuildinfo
+
+# local Claude Code skills (third-party, installed by uipro)
+.claude/

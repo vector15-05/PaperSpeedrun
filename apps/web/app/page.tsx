@@ -1,13 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FilmIcon, MicIcon, PaperIcon, PenIcon } from "@/components/icons";
-import Aurora from "@/components/reactbits/Aurora";
-import BlurText from "@/components/reactbits/BlurText";
-import ShinyText from "@/components/reactbits/ShinyText";
-import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import { ReelCard } from "@/components/reel-card";
 import { SubmitForm } from "@/components/submit-form";
 import { listReels } from "@/lib/api";
+import { formatDuration, shortAuthors } from "@/lib/format";
 
 const STEPS: { icon: ReactNode; title: string; text: string }[] = [
   { icon: <PaperIcon />, title: "Fetch", text: "Metadata, PDF and the paper's own figures, straight from arXiv." },
@@ -19,83 +16,106 @@ const STEPS: { icon: ReactNode; title: string; text: string }[] = [
 export default async function Home({ searchParams }: { searchParams: Promise<{ before?: string }> }) {
   const { before } = await searchParams;
   const { reels, nextBefore } = await listReels(before);
+  // The newest listed reel, shown beside the form as the hero's figure.
+  const featured = before ? undefined : reels[0];
 
   return (
     <>
-      <section className="hero" id="make">
-        <div className="hero-bg" aria-hidden>
-          <Aurora colorStops={["#3fd4c4", "#8fd16a", "#7c5cff"]} amplitude={1} blend={0.6} speed={0.6} height={0.38} opacity={0.62} dpr={1} intro={false} />
-        </div>
-        <div className="container hero-inner">
-          <span className="badge">
-            <span className="badge-dot" aria-hidden />
-            <ShinyText text="AI-narrated reels · 60 to 90 seconds · from the paper itself" color="#a3a9b3" shineColor="#ffffff" speed={3} />
-          </span>
-          <BlurText
-            as="h1"
-            text="Research papers, explained in 90 seconds."
-            className="hero-title"
-            animateBy="words"
-            delay={80}
-            trigger="load"
-          />
-          <p className="lede">
-            Paste an arXiv paper. An AI reads it, writes a short script, narrates it over gameplay and shows the
-            paper&apos;s own figures. It takes a few minutes.
-          </p>
-          <SpotlightCard className="submit-card" spotlightColor="#8fd16a" intensity={0.12} spotlightSize={320}>
+      <section className="hero" id="make" aria-labelledby="hero-title">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow">arXiv paper → 90-second reel</p>
+            <h1 id="hero-title" className="hero-title">
+              Research papers, explained in <em>ninety seconds</em>.
+            </h1>
+            <p className="lede">
+              Paste an arXiv paper. An AI reads it, writes a short script, narrates it over gameplay and shows the
+              paper&apos;s own figures. It takes a few minutes.
+            </p>
             <SubmitForm />
-          </SpotlightCard>
-          <p className="fine-print">
-            A few reels per person per hour, and a daily limit for everyone. Papers that already have a reel open
-            straight away.
-          </p>
+            <p className="fine-print">
+              A few reels per person per hour, and a daily limit for everyone. Papers that already have a reel open
+              straight away.
+            </p>
+          </div>
+
+          {featured && (
+            <figure className="hero-figure">
+              <Link href={`/reels/${featured.id}`} className="hero-figure-link">
+                <img src={featured.thumbnailUrl} alt="" width={1080} height={1920} />
+                <span className="duration">{formatDuration(featured.durationSeconds)}</span>
+                <span className="play" aria-hidden>
+                  <svg viewBox="0 0 24 24" width="22" height="22">
+                    <path d="M8 5v14l11-7z" fill="currentColor" />
+                  </svg>
+                </span>
+              </Link>
+              <figcaption>
+                <span className="fig-label">Figure 1.</span> {featured.title}{" "}
+                <span className="muted">({shortAuthors(featured.authors, 1)}, arXiv {featured.arxivId})</span>
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
 
       <section className="container section" id="how" aria-labelledby="how-title">
-        <p className="eyebrow">The pipeline</p>
-        <h2 id="how-title">How a reel is made</h2>
+        <header className="section-head">
+          <p className="section-num" aria-hidden>
+            §1
+          </p>
+          <div>
+            <h2 id="how-title">How a reel is made</h2>
+            <p className="muted section-note">Four stages, each a separate queue job, so a stage that fails is retried without redoing the ones before it.</p>
+          </div>
+        </header>
         <ol className="steps">
           {STEPS.map((step, i) => (
-            <li key={step.title}>
-              <SpotlightCard className="step-card" spotlightColor="#3fd4c4" intensity={0.14} spotlightSize={200}>
-                <div className="step-top">
-                  <span className="step-icon">{step.icon}</span>
-                  <span className="step-num">0{i + 1}</span>
-                </div>
-                <h3>{step.title}</h3>
-                <p className="muted">{step.text}</p>
-              </SpotlightCard>
+            <li key={step.title} className="step">
+              <div className="step-top">
+                <span className="step-num">1.{i + 1}</span>
+                <span className="step-icon">{step.icon}</span>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
             </li>
           ))}
         </ol>
       </section>
 
       <section className="container section" id="gallery" aria-labelledby="gallery-title">
-        <div className="section-head">
-          <div>
-            <p className="eyebrow">Gallery</p>
-            <h2 id="gallery-title">{before ? "Older reels" : "Recent reels"}</h2>
-          </div>
-          <p className="fine-print section-note">
-            Listed when the paper&apos;s license allows reusing its figures (such as CC BY). Other reels can still
-            be watched by link.
+        <header className="section-head">
+          <p className="section-num" aria-hidden>
+            §2
           </p>
-        </div>
-        {reels.length === 0 ? (
-          <p className="muted">No reels here yet.</p>
-        ) : (
-          <div className="reel-grid">
-            {reels.map((reel) => (
-              <ReelCard key={reel.id} reel={reel} />
-            ))}
+          <div>
+            <h2 id="gallery-title">{before ? "Older reels" : "Recent reels"}</h2>
+            <p className="muted section-note">
+              Listed when the paper&apos;s license allows reusing its figures (such as CC BY). Other reels can still be
+              watched by link.
+            </p>
           </div>
+        </header>
+        {reels.length === 0 ? (
+          <div className="empty">
+            <p>No reels here yet.</p>
+            <Link href="/#make">Make the first one →</Link>
+          </div>
+        ) : (
+          <ul className="reel-grid">
+            {reels.map((reel) => (
+              <li key={reel.id}>
+                <ReelCard reel={reel} />
+              </li>
+            ))}
+          </ul>
         )}
-        <nav className="pager">
-          {before && <Link href="/#gallery">← Newest</Link>}
-          {nextBefore && <Link href={`/?before=${encodeURIComponent(nextBefore)}#gallery`}>Older reels →</Link>}
-        </nav>
+        {(before || nextBefore) && (
+          <nav className="pager" aria-label="Gallery pages">
+            {before && <Link href="/#gallery">← Newest</Link>}
+            {nextBefore && <Link href={`/?before=${encodeURIComponent(nextBefore)}#gallery`}>Older reels →</Link>}
+          </nav>
+        )}
       </section>
     </>
   );

@@ -12,8 +12,7 @@
     "allowJs": false,
     "noEmit": true,
     "strict": true,
-    // Off for the web app only: the React Bits components (components/reactbits) aren't written for it.
-    "noUncheckedIndexedAccess": false,
+    "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
     "isolatedModules": true,
     "esModuleInterop": true,
