@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     "Paste an arXiv paper. An AI writes a short script from it, narrates it over gameplay and shows the paper's own figures.",
 };
 
+// Every page renders per request, so each gets its own CSP nonce (proxy.ts).
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = { themeColor: "#07080b" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

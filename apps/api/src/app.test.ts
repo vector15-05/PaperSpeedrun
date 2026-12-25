@@ -6,7 +6,7 @@ import type { Server } from "node:http";
 import type { Job, Paper, ReelFilter, ReelWithPaper } from "@ps/db";
 import { createApp, hashIp, type ApiDeps } from "./app.ts";
 import { loadApiConfig } from "./config.ts";
-import { inGallery } from "./gallery.ts";
+import { inGallery, publicError } from "./gallery.ts";
 
 const NOW = new Date("2026-12-25T12:00:00Z");
 const CC_BY = "http://creativecommons.org/licenses/by/4.0/";
@@ -320,6 +320,46 @@ test("health and unknown routes", async () => {
 test("an IPv4 address and its IPv6-mapped form hash the same", () => {
   expect(hashIp("::ffff:172.22.0.1", "salt")).toBe(hashIp("172.22.0.1", "salt"));
   expect(hashIp("::ffff:abcd", "salt")).not.toBe(hashIp("abcd", "salt"));
+});
+
+describe("security", () => {
+  test("sends security headers", async () => {
+    const res = await fetch(`${base}/healthz`);
+    expect(res.headers.get("content-security-policy")).toContain("default-src 'none'");
+    expect(res.headers.get("x-frame-options")).toBe("DENY");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("cross-origin-resource-policy")).toBe("same-origin");
+    expect(res.headers.get("x-powered-by")).toBeNull();
+  });
+
+  test("limits requests per IP per minute on the JSON routes", async () => {
+    await start({ REQUESTS_PER_IP_PER_MINUTE: "3" });
+    const codes = [];
+    for (let i = 0; i < 4; i++) codes.push((await fetch(`${base}/reels`)).status);
+    expect(codes).toEqual([200, 200, 200, 429]);
+    // Health checks aren't limited.
+    expect((await fetch(`${base}/healthz`)).status).toBe(200);
+  });
+
+  test("doesn't limit the web app's own server-side requests behind a proxy", async () => {
+    await start({ REQUESTS_PER_IP_PER_MINUTE: "1", TRUST_PROXY: "1" });
+    for (let i = 0; i < 3; i++) expect((await fetch(`${base}/reels`)).status).toBe(200);
+    const viaProxy = () => fetch(`${base}/reels`, { headers: { "x-forwarded-for": "198.51.100.7" } });
+    expect((await viaProxy()).status).toBe(200);
+    expect((await viaProxy()).status).toBe(429);
+  });
+
+  test("removes file paths from public errors, but keeps URLs", () => {
+    expect(publicError("ENOENT: no such file '/data/papers/2401.1/tts/narration.wav'")).toBe(
+      "ENOENT: no such file '<path>'",
+    );
+    expect(publicError("HTTP 503 from https://export.arxiv.org/api/query?id_list=1")).toBe(
+      "HTTP 503 from https://export.arxiv.org/api/query?id_list=1",
+    );
+    expect(publicError("arXiv has no paper 2401.99999")).toBe("arXiv has no paper 2401.99999");
+    expect(publicError("x".repeat(600))?.length).toBe(501);
+    expect(publicError(null)).toBeNull();
+  });
 });
 
 describe("inGallery", () => {

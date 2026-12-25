@@ -34,6 +34,17 @@ export function reelJson(reel: ReelWithPaper, mediaBaseUrl: string, extraIds: st
   };
 }
 
+/**
+ * A stage's error as the public may see it: file paths removed (they reveal the
+ * server's layout) and the length capped.
+ */
+export function publicError(error: string | null): string | null {
+  if (!error) return null;
+  // A path is two or more /segments not inside a URL (not after ":", "/" or a letter).
+  const redacted = error.replace(/(?<![\w:/.])(?:\/[\w.@+-]+){2,}\/?/g, "<path>");
+  return redacted.length > 500 ? `${redacted.slice(0, 500)}…` : redacted;
+}
+
 export function jobJson(job: Job, reel?: Pick<Reel, "id">): JobJson {
   return {
     id: job.id,
@@ -42,7 +53,7 @@ export function jobJson(job: Job, reel?: Pick<Reel, "id">): JobJson {
     status: job.status satisfies JobStatus,
     currentStage: job.currentStage,
     attempts: job.attempts,
-    error: job.error,
+    error: publicError(job.error),
     createdAt: job.createdAt.toISOString(),
     updatedAt: job.updatedAt.toISOString(),
     finishedAt: job.finishedAt?.toISOString() ?? null,

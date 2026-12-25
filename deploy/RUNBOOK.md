@@ -152,6 +152,17 @@ services use `restart: unless-stopped`). The Elastic IP keeps the address, so
 DuckDNS needs no change. A stopped instance still costs a little for its disk
 and the reserved IP.
 
+## Security in place
+
+| Layer | What |
+| --- | --- |
+| Network | Only 22 (your IP), 80 and 443 are open; Postgres, Redis and the API listen on loopback or the Compose network only |
+| Caddy | HTTPS with HSTS; `nosniff`, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy; no `Server` header; no access log |
+| Web app | Content Security Policy with a per-request nonce: only the site's own scripts run, and media, fonts and API calls come only from the site |
+| API | `helmet` headers; 120 requests per IP per minute on the JSON routes (`REQUESTS_PER_IP_PER_MINUTE`); 3 new reels per IP per hour and 20 per day overall; 4 KB request bodies; IPs stored only as a salted hash; file paths removed from public error messages |
+| Containers | Non-root users; `no-new-privileges` everywhere; app containers drop all Linux capabilities (Caddy keeps only the one for binding ports 80 and 443) |
+| Secrets | `.env` is readable only by its owner and never committed; the GitHub deploy key is read-only |
+
 ## Costs (check the EC2 pricing page for your region)
 
 Roughly, in us-east-1 on demand: `t3.medium` about $0.042/hour (~$30 a month
