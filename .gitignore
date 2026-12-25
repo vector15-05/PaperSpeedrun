@@ -11,3 +11,8 @@ __pycache__/
 # pipeline output and large local assets
 .data/
 assets/gameplay/
+
+# Next.js
+.next/
+apps/web/next-env.d.ts
+*.tsbuildinfo

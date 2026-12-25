@@ -1,5 +1,5 @@
 import { getDb, upsertPaper } from "@ps/db";
-import { runFetch } from "@ps/fetch-worker";
+import { PaperNotFoundError, runFetch, TooLargeError } from "@ps/fetch-worker";
 import { UnrecoverableError, type Stage } from "@ps/queue";
 import { runRender } from "@ps/render-worker";
 import { runScript } from "@ps/script-worker";
@@ -40,9 +40,14 @@ export async function runStage(stage: Stage, input: string): Promise<ReelInfo | 
       }
     }
   } catch (error) {
-    // Retrying can't fix a bad ID: fail the job straight away. (A rejected script
-    // can: Gemini writes a new draft on the next attempt.)
-    if (error instanceof InvalidArxivIdError) {
+    // Retrying can't fix a bad ID, a paper that doesn't exist or one too large to
+    // download: fail the job straight away. (A rejected script can be fixed by
+    // retrying: Gemini writes a new draft on the next attempt.)
+    if (
+      error instanceof InvalidArxivIdError ||
+      error instanceof PaperNotFoundError ||
+      error instanceof TooLargeError
+    ) {
       throw new UnrecoverableError(error.message);
     }
     throw error;

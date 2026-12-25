@@ -57,6 +57,16 @@ export const jobs = pgTable(
   ],
 );
 
+/** One wrong or unsupported claim in a script, shown on the reel's page. */
+export interface KnownIssue {
+  /** The script's words, quoted. */
+  quote: string;
+  /** e.g. "distorted", "unsupported", "wrong" (Claude.md section 9a labels). */
+  verdict: string;
+  /** What the paper actually says. */
+  note: string;
+}
+
 export const reels = pgTable(
   "reels",
   {
@@ -72,6 +82,8 @@ export const reels = pgTable(
     thumbnailKey: text("thumbnail_key").notNull(),
     durationSeconds: real("duration_seconds").notNull(),
     sizeBytes: integer("size_bytes").notNull(),
+    /** Errors found in this reel's script (by hand for now; the verify stage later). */
+    knownIssues: jsonb("known_issues").$type<KnownIssue[]>().notNull().default([]),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index("reels_arxiv_id_idx").on(table.arxivId), index("reels_created_at_idx").on(table.createdAt)],

@@ -52,6 +52,7 @@ function reel(id: string, jobId: string, p: Paper, createdAt = NOW): ReelWithPap
     thumbnailKey: `${dir}/thumbnail.jpg`,
     durationSeconds: 77.9,
     sizeBytes: 1000,
+    knownIssues: [],
     createdAt,
     paper: p,
   };

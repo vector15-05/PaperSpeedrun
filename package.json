@@ -8,12 +8,13 @@
     "workers/*"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/web",
     "test": "bun test",
     "make-reel": "bun scripts/make-reel.ts",
     "worker": "bun workers/runner/src/main.ts",
     "enqueue": "bun workers/runner/src/enqueue.ts",
     "api": "bun apps/api/src/main.ts",
+    "web": "bun run --cwd apps/web dev",
     "db:migrate": "bun packages/db/src/migrate.ts",
     "db:generate": "cd packages/db && bunx drizzle-kit generate",
     "stage:fetch": "bun workers/fetch/src/main.ts",
