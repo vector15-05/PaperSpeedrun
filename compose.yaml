@@ -1,0 +1,41 @@
+# Phase 2, step 1: the pipeline in containers.
+#
+#   docker compose build
+#   docker compose run --rm worker make-reel 1706.03762
+#
+# Later steps add Postgres, Redis, the API, the web app and Caddy.
+
+name: paperspeedrun
+
+services:
+  tts:
+    build: services/tts-service
+    environment:
+      TTS_VOICE: ${TTS_VOICE:-af_heart}
+    volumes:
+      - models:/models # Kokoro weights, downloaded on first start
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: workers/Dockerfile
+    # GEMINI_API_KEY, GEMINI_MODEL, TTS_SPEED... come from .env at runtime,
+    # never from the image. The settings below override .env's local paths.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+      TTS_URL: http://tts:8000
+      GAMEPLAY_DIR: /gameplay
+      FONTS_DIR: /app/assets/fonts
+    volumes:
+      - ./.data:/data # same folder as local runs, so stages can be resumed either way
+      - ./assets/gameplay:/gameplay:ro
+    depends_on:
+      tts:
+        condition: service_healthy
+
+volumes:
+  models:

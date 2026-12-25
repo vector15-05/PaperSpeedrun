@@ -1,5 +1,5 @@
 import path from "node:path";
-import { runCommand as run } from "@ps/shared";
+import { loadConfig, runCommand as run } from "@ps/shared";
 
 // F-5: turn figure files (PDF, EPS, PNG, JPG) into one PNG per figure.
 // PDF -> pdftoppm, EPS -> Ghostscript, resize and multi-panel layout -> ImageMagick.
@@ -10,6 +10,11 @@ const PANEL_HEIGHT = 800;
 const PANEL_GAP = "+24+24";
 /** Rough shape of the figure card in the reel; multi-panel layouts aim for it. */
 export const CARD_ASPECT = 16 / 9;
+/**
+ * montage loads a font even though it draws no labels; name one we ship, since
+ * a container may have no default font configured.
+ */
+const MONTAGE_FONT = "Montserrat-SemiBold.ttf";
 
 // Transparent figures get a white background (Claude.md section 5).
 const FLATTEN = ["-background", "white", "-alpha", "remove", "-alpha", "off"];
@@ -64,7 +69,8 @@ export async function composeFigure(
     );
     const grid = output.replace(/\.png$/, "-grid.png");
     await run([
-      "magick", "montage", ...scaled.map((file) => `png:${file}`),
+      "magick", "montage", "-font", path.resolve(loadConfig().FONTS_DIR, MONTAGE_FONT),
+      ...scaled.map((file) => `png:${file}`),
       "-tile", `${chooseColumns(aspects)}x`, "-geometry", PANEL_GAP,
       "-background", "white", `png:${grid}`,
     ]);

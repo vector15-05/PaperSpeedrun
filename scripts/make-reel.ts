@@ -101,7 +101,8 @@ if (!toRun.length) {
 }
 
 const reel = await storage.toLocalFile(stageKey(id, "render", "reel.mp4"));
-log(`reel: ${path.relative(process.cwd(), reel)}`);
+const relative = path.relative(process.cwd(), reel);
+log(`reel: ${relative.startsWith("..") ? reel : relative}`);
 
 async function runStage(stage: StageName, id: string, tts: TtsService | undefined): Promise<void> {
   switch (stage) {
