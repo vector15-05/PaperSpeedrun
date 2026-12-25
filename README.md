@@ -4,6 +4,8 @@
 
 Turns an arXiv paper into a 60–90 second vertical explainer reel: an LLM writes the narration from the PDF, a self-hosted TTS model voices it with word-level timings, and ffmpeg burns highlighted captions and the paper's own figures over gameplay footage.
 
+**Live at [paperspeedrun.duckdns.org](https://paperspeedrun.duckdns.org):** browse the gallery, or paste an arXiv ID and watch the reel get made.
+
 ```bash
 bun run make-reel 1706.03762    # arXiv ID or URL in, MP4 out, in about 2–5 minutes on a laptop
 ```
@@ -107,7 +109,7 @@ assets/fonts      Montserrat (SIL Open Font License)
 3. Hand-labelled eval set
 4. Claim verification stage, measured on the eval set
 5. Scale run on 30–50 papers with published error rates, cost and time
-6. Docker, then a public gallery of rights-cleared reels and a rate-limited submit form on one VM
+6. ✅ Docker, then a public gallery of rights-cleared reels and a rate-limited submit form on one VM ([live](https://paperspeedrun.duckdns.org))
 
 After that: managed AWS services and CD, Terraform, Kubernetes with queue-driven autoscaling (KEDA), and observability.
 
