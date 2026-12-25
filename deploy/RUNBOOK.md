@@ -13,7 +13,7 @@ runs over SSH on the instance.
 1. **AWS account security.** Turn on MFA for the root user (IAM → Security
    recommendations). Day to day, sign in as an IAM user with MFA, not as root.
 2. **Budget alarm.** Billing and Cost Management → Budgets → Create budget →
-   *Monthly cost budget*, e.g. $20, with email alerts at 50%, 80% and 100% of
+   *Monthly cost budget*, e.g. $80, with email alerts at 50%, 80% and 100% of
    actual cost and at 100% of forecast cost. Credits don't stop the bill
    counting: the alarm is what warns you.
 3. **DuckDNS.** Sign in at <https://www.duckdns.org> and create a subdomain,
@@ -31,11 +31,10 @@ EC2 → Launch instance:
 | --- | --- | --- |
 | Region | The one closest to you | Latency; prices differ a little by region |
 | AMI | Ubuntu Server 24.04 LTS, 64-bit (x86) | What `bootstrap.sh` is written and tested for |
-| Instance type | `t3.medium` (2 vCPU, 4 GiB) | One job peaks at about 2.3 GB; swap covers overlaps |
+| Instance type | `m7i-flex.large` (2 vCPU, 8 GiB) | Free-tier eligible. One job peaks at about 2.3 GB and two overlapping jobs at about 3.7 GB, so both fit in memory. `c7i-flex.large` (4 GiB) is cheaper but leans on swap when jobs overlap |
 | Key pair | Create one (ED25519, `.pem`), save it as `~/.ssh/paperspeedrun.pem`, then `chmod 400` it | SSH access |
 | Security group | SSH (22) from **My IP**; HTTP (80) and HTTPS (443) from anywhere; optionally Custom UDP 443 from anywhere (HTTP/3) | Only Caddy is public. Postgres, Redis and the API listen on the instance's loopback only |
 | Storage | 30 GiB gp3 | Images (~3 GB), build cache, reels, gameplay |
-| Advanced → Credit specification | **Standard** | `Unlimited` bills extra when rendering keeps the CPU busy; Standard slows down instead |
 
 ## 2. Give it a fixed address
 
@@ -76,12 +75,12 @@ nothing else.
 
 ```bash
 ssh -i ~/.ssh/paperspeedrun.pem ubuntu@<ip>
-git clone -b phase-2 git@github.com:vector15-05/PaperSpeedrun.git
+git clone -b main git@github.com:vector15-05/PaperSpeedrun.git
 ```
 
 On the first connection SSH shows github.com's key fingerprint: compare it with
 [GitHub's published fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)
-before typing `yes`. (After phase-2 is merged, use `-b main`.)
+before typing `yes`.
 
 ```bash
 cd PaperSpeedrun
@@ -165,10 +164,12 @@ and the reserved IP.
 
 ## Costs (check the EC2 pricing page for your region)
 
-Roughly, in us-east-1 on demand: `t3.medium` about $0.042/hour (~$30 a month
-running all the time), 30 GiB gp3 about $2.40 a month, and the public IPv4
-address about $3.60 a month. About $36 a month running all the time; less if
-you stop it when idle. Gemini usage is bounded by `DAILY_JOB_CAP`.
+Roughly, in us-east-1 on demand: `m7i-flex.large` about $0.096/hour (~$70 a
+month running all the time), 30 GiB gp3 about $2.40 a month, and the public
+IPv4 address about $3.60 a month. About $76 a month running all the time, so
+$100 of credits lasts about five weeks; stop the instance when idle to make
+them last longer. (`c7i-flex.large` is about $0.085/hour, ~$68 a month in
+all.) Gemini usage is bounded by `DAILY_JOB_CAP`.
 
 ## Troubleshooting
 
@@ -181,8 +182,8 @@ you stop it when idle. Gemini usage is bounded by `DAILY_JOB_CAP`.
   `GEMINI_MODEL=gemini-3.6-flash` in `.env` and
   `docker compose up -d worker-script`. 429s mean the key's quota is used up.
 - **Everything slow, or containers restarting.** `free -h` and
-  `docker stats --no-stream`. Two jobs at once can push into swap; that's
-  expected. If it's constant, move to `t3.large`.
+  `docker stats --no-stream`. Two jobs at once fit in 8 GiB; if swap use is
+  constant anyway, move to `m7i-flex.xlarge` (16 GiB).
 - **Everyone shares one rate limit.** The API should see each visitor's IP
   through Caddy (`TRUST_PROXY=1`). Docker keeps the client's IPv4 address on
   published ports, so this shouldn't happen; if it does, check that no other
