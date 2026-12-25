@@ -46,7 +46,7 @@ flowchart LR
     style V stroke-dasharray: 5 5
 ```
 
-Each stage is a separate TypeScript worker that reads the previous stage's outputs and writes its own under `papers/{arxivId}/{stage}/`. Locally that's a folder; the keys already match the S3 layout the queued, containerised version will use. Stages are idempotent: a stage writes only after it succeeds, so a rerun or a crash never leaves half an output behind.
+Each stage is a separate TypeScript worker that reads the previous stage's outputs and writes its own under `papers/{arxivId}/{stage}/`. Locally that's a folder; the keys already match an S3 layout, so moving to object storage changes only the storage package. Stages are idempotent: a stage writes only after it succeeds, so a rerun or a crash never leaves half an output behind.
 
 | Stage | What it does | Notable details |
 | --- | --- | --- |
@@ -57,6 +57,38 @@ Each stage is a separate TypeScript worker that reads the previous stage's outpu
 | **render** | ffmpeg composes the 1080×1920 reel | Random gameplay clip and start point, cropped and darkened; ASS captions in 2–4 word chunks with the spoken word highlighted; figure cards fade in with their segment; title and end cards; bitrate capped to stay under 50 MB. |
 
 `make-reel` runs the stages in order, skips finished ones, starts the TTS service if it isn't running, and once a stage reruns, deletes the outputs built from its old version so a later failure can't leave a stale reel behind.
+
+## The website
+
+The same stages run behind the public site as queue workers. Visitors browse the gallery, or submit a paper and watch its job move through the stages.
+
+```mermaid
+flowchart LR
+    B[Browser] -->|HTTPS| C[Caddy]
+    C -->|pages| W[web<br/>Next.js]
+    C -->|/api, /media| A[api<br/>Express]
+    W -->|server-side| A
+    A --> P[(Postgres<br/>jobs, papers, reels)]
+    A -->|stage-fetch| Q[(Redis<br/>BullMQ)]
+    Q --> F[fetch] --> S[script] --> T[tts] --> R[render]
+    K[tts-service] -.->|HTTP| T
+    F & S & T & R -.->|status| P
+```
+
+- **One queue per stage.** A job carries only its ID and the arXiv ID; each worker reads what it needs from Postgres and storage, then queues the next stage itself. A failed stage is retried with exponential backoff without redoing the stages before it, since stages are idempotent. Workers are separate containers, so a slow render never holds up a fetch.
+- **Submissions.** The API parses the ID or link, returns the existing reel if there is one, joins the job already running for that paper if there is one, and otherwise creates a job. Limits: 3 new reels per IP per hour and 20 per day overall, which also caps Gemini spending. IPs are stored only as a salted hash.
+- **Progress.** The job page polls the API and shows each stage's state, its retry count, and the error if a stage gives up.
+- **Gallery.** Lists a reel only when the paper's license allows reusing its figures (Creative Commons BY, BY-SA, BY-NC, BY-NC-SA or CC0), or when the paper itself grants permission, as the Transformer paper does. Other reels aren't listed but can still be watched from their own link.
+
+**Deployment.** Everything runs with Docker Compose on one AWS EC2 instance (`m7i-flex.large`, 2 vCPU, 8 GiB). Caddy is the only public entry point and gets its HTTPS certificate from Let's Encrypt automatically; the hostname is a free DuckDNS subdomain. Shell scripts in `deploy/` set up a fresh Ubuntu server, generate its secrets and pull updates.
+
+| Layer | Hardening |
+| --- | --- |
+| Network | Only ports 80 and 443 are public (SSH from one IP); Postgres, Redis and the API listen on loopback or the Compose network |
+| Caddy | HTTPS with HSTS, `nosniff`, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy, no `Server` header, no access log |
+| Web app | Content Security Policy with a per-request nonce; fonts are self-hosted, so nothing loads from third parties |
+| API | `helmet`, 120 requests per IP per minute on the JSON routes, 4 KB request bodies, file paths removed from public errors |
+| Containers | Non-root users, `no-new-privileges`, all Linux capabilities dropped (Caddy keeps only the one for binding ports 80/443); secrets come from `.env` at runtime, never from the image |
 
 ## Accuracy: the current focus
 
@@ -86,26 +118,35 @@ bun run make-reel 1706.03762 --force         # redo every stage
 
 The reel lands in `.data/papers/1706.03762/render/reel.mp4`. The first run downloads the Kokoro model (about 330 MB). Each stage can also run on its own: `bun run stage:fetch|stage:script|stage:tts|stage:render <id>`.
 
-**Tests:** `bun run typecheck`, `bun test` (86 tests), and `cd services/tts-service && uv run pytest` (4 tests). CI runs all three on every push and pull request.
+**The whole site locally.** With Docker, `docker compose up -d --build` starts everything on <http://localhost>: Postgres, Redis, the TTS service, the four stage workers, the API, the web app and Caddy. Without `SITE_ADDRESS` in `.env`, Caddy serves plain HTTP. Reels made with `make-reel` can be listed with `docker compose run --rm worker seed-reel <id>`.
+
+**Tests:** `bun run typecheck`, `bun test` (128 tests), and `cd services/tts-service && uv run pytest` (4 tests). CI runs all three on every push and pull request.
 
 ## Repository layout
 
 ```
+apps/web          Next.js site: gallery, submit form, reel and job pages
+apps/api          Express API: jobs, gallery, reel files, rate limits
 workers/fetch     arXiv API, e-print unpacking, LaTeX figure extraction
 workers/script    Gemini prompt, schema, draft checks, retries
 workers/tts       TTS client, audio joining, loudness normalisation
 workers/render    captions (ASS), cards (ImageMagick), ffmpeg graph
-scripts/          make-reel: runs the stages in order
+workers/runner    queue worker: runs one stage per job, queues the next
+scripts/          make-reel (stages in order, no queue), seed-reel
 services/tts-service   Python FastAPI server around Kokoro-82M
+packages/db       Drizzle schema, migrations and queries (Postgres)
+packages/queue    BullMQ queues, stage order, retry policy
 packages/shared   zod schemas and config shared by every stage
 packages/storage  storage interface (local disk now, S3 later)
+compose.yaml      every service, with container hardening
+deploy/           Caddyfile and server setup, secrets and update scripts
 assets/fonts      Montserrat (SIL Open Font License)
 ```
 
 ## Roadmap
 
 1. ✅ Local pipeline: `make-reel` produces finished reels
-2. ▶️ README, demo and CI (this page)
+2. ✅ README, demo and CI (this page)
 3. Hand-labelled eval set
 4. Claim verification stage, measured on the eval set
 5. Scale run on 30–50 papers with published error rates, cost and time
@@ -115,4 +156,4 @@ After that: managed AWS services and CD, Terraform, Kubernetes with queue-driven
 
 ## Credits and rights
 
-Papers belong to their authors and are used under their arXiv licenses; every reel credits the paper on its title and end cards. Reels are published only when the paper's license (or the authors' own notice, as above) allows its figures to be reused. Minecraft gameplay is my own recording, with the game audio removed. Montserrat is used under the SIL Open Font License. PaperSpeedrun is not affiliated with arXiv or Mojang. Scripts are generated by an AI model and can be wrong.
+Papers belong to their authors and are used under their arXiv licenses; every reel credits the paper on its title and end cards. Reels are listed in the public gallery only when the paper's license (or the authors' own notice, as above) allows its figures to be reused. Minecraft gameplay is my own recording, with the game audio removed. Montserrat (reels) and Crimson Pro and Atkinson Hyperlegible (website) are used under the SIL Open Font License. PaperSpeedrun is not affiliated with arXiv or Mojang. Scripts are generated by an AI model and can be wrong.
