@@ -39,23 +39,27 @@ export function SubmitForm() {
 
   return (
     <form className="submit-form" onSubmit={onSubmit}>
-      <label htmlFor="paper" className="visually-hidden">
-        arXiv ID or link
+      <label htmlFor="paper" className="field-label">
+        arXiv paper
       </label>
       <div className="submit-row">
         <input
           id="paper"
           name="paper"
+          type="text"
+          inputMode="url"
           value={paper}
           onChange={(event) => setPaper(event.target.value)}
-          placeholder="arXiv ID or link, e.g. 2305.18290"
+          placeholder="2305.18290"
+          aria-describedby={error ? "paper-help paper-error" : "paper-help"}
+          aria-invalid={error ? true : undefined}
           autoComplete="off"
           spellCheck={false}
           maxLength={300}
           required
           disabled={pending}
         />
-        <button type="submit" disabled={pending || !paper.trim()}>
+        <button type="submit" disabled={pending}>
           {pending ? "Starting…" : (
             <>
               Make the reel <ArrowIcon />
@@ -63,8 +67,11 @@ export function SubmitForm() {
           )}
         </button>
       </div>
+      <p id="paper-help" className="field-help">
+        An arXiv ID or a link to its abstract or PDF page.
+      </p>
       {error && (
-        <p className="form-error" role="alert">
+        <p id="paper-error" className="form-error" role="alert">
           {error}
         </p>
       )}

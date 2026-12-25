@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import { getReel as fetchReel } from "@/lib/api";
 import { formatDate, formatDuration, licenseLabel } from "@/lib/format";
 
@@ -29,7 +28,6 @@ export default async function ReelPage({ params }: Props) {
   return (
     <article className="reel-page">
       <div className="player">
-        <div className="player-glow" aria-hidden />
         <video
           src={reel.videoUrl}
           poster={reel.thumbnailUrl}
@@ -40,7 +38,7 @@ export default async function ReelPage({ params }: Props) {
         />
       </div>
 
-      <SpotlightCard className="reel-info" spotlightColor="#8fd16a" intensity={0.08} spotlightSize={420} proximity={0}>
+      <div className="reel-info">
         <p className="eyebrow">
           arXiv {reel.arxivId} · {formatDuration(reel.durationSeconds)}
         </p>
@@ -56,7 +54,7 @@ export default async function ReelPage({ params }: Props) {
           </a>
         </div>
 
-        <div className="callout">
+        <div className="callout" role="note">
           <p>
             <strong>Written by AI.</strong> The script was generated from the paper and can misstate results. Treat it as a
             pointer to the paper, not a substitute.
@@ -104,10 +102,10 @@ export default async function ReelPage({ params }: Props) {
           </dd>
         </dl>
 
-        <p>
+        <p className="back-link">
           <Link href="/#gallery">← All reels</Link>
         </p>
-      </SpotlightCard>
+      </div>
     </article>
   );
 }

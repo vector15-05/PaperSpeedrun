@@ -12,10 +12,9 @@ export function proxy(request: NextRequest) {
     "default-src 'self'",
     // React's dev tools need eval; production doesn't.
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}`,
-    // Next.js and the animated components set inline styles.
+    // Next.js and React style attributes (the progress bar's width) are inline.
     "style-src 'self' 'unsafe-inline'",
-    // SpotlightCard's grain texture is an inline SVG data URL.
-    "img-src 'self' data: blob:",
+    "img-src 'self'",
     "media-src 'self'",
     "font-src 'self'",
     "connect-src 'self'",
