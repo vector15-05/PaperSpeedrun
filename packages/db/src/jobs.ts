@@ -5,9 +5,17 @@ import { jobs, papers, reels, type Job, type JobStatus } from "./schema.ts";
 
 // The writes the pipeline makes as a job moves through the stages.
 
-export async function createJob(db: Db, arxivId: string): Promise<Job> {
-  const [job] = await db.insert(jobs).values({ arxivId }).returning();
-  return job!;
+/**
+ * Start a job for a paper. Returns undefined if the paper already has a queued
+ * or running job (the jobs_one_active_per_paper index).
+ */
+export async function createJob(
+  db: Db,
+  arxivId: string,
+  submitterHash: string | null = null,
+): Promise<Job | undefined> {
+  const [job] = await db.insert(jobs).values({ arxivId, submitterHash }).onConflictDoNothing().returning();
+  return job;
 }
 
 export async function getJob(db: Db, id: string): Promise<Job | undefined> {

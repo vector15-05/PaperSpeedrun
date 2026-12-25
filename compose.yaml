@@ -1,12 +1,13 @@
 # PaperSpeedrun in containers.
 #
-#   docker compose up -d                          # databases, migrations, workers, TTS
-#   docker compose run --rm enqueue 2312.00752    # queue a paper (until the API exists)
-#   docker compose logs -f worker-fetch worker-script worker-tts worker-render
+#   docker compose up -d                          # databases, migrations, API, workers, TTS
+#   curl -X POST localhost:3001/jobs -H 'content-type: application/json' -d '{"paper":"2312.00752"}'
+#   docker compose logs -f api worker-fetch worker-script worker-tts worker-render
 #
+#   docker compose run --rm enqueue 2312.00752    # queue a paper, skipping the API's limits
 #   docker compose run --rm worker make-reel <id> # one paper without the queue
 #
-# Later steps add the API, the web app and Caddy.
+# Later steps add the web app and Caddy.
 
 name: paperspeedrun
 
@@ -82,6 +83,31 @@ services:
       TTS_VOICE: ${TTS_VOICE:-af_heart}
     volumes:
       - models:/models # Kokoro weights, downloaded on first start
+    restart: unless-stopped
+
+  # The HTTP API: submits papers, reports job status, lists the gallery and
+  # serves reel files (read-only view of the data folder).
+  api:
+    <<: *pipeline
+    command: ["api"]
+    environment:
+      <<: *pipeline-env
+      API_PORT: 3001
+      GALLERY_EXTRA_IDS: ${GALLERY_EXTRA_IDS:-1706.03762}
+    volumes:
+      - ./.data:/data:ro
+    ports:
+      - 127.0.0.1:3001:3001
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bun", "-e", "const r = await fetch('http://127.0.0.1:3001/healthz'); process.exit(r.ok ? 0 : 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
     restart: unless-stopped
 
   # One long-running worker per stage, all from the same image.

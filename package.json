@@ -13,6 +13,7 @@
     "make-reel": "bun scripts/make-reel.ts",
     "worker": "bun workers/runner/src/main.ts",
     "enqueue": "bun workers/runner/src/enqueue.ts",
+    "api": "bun apps/api/src/main.ts",
     "db:migrate": "bun packages/db/src/migrate.ts",
     "db:generate": "cd packages/db && bunx drizzle-kit generate",
     "stage:fetch": "bun workers/fetch/src/main.ts",
@@ -22,6 +23,7 @@
     "tts-service": "cd services/tts-service && uv run uvicorn app:app --host 127.0.0.1 --port 8000"
   },
   "dependencies": {
+    "@ps/api": "workspace:*",
     "@ps/db": "workspace:*",
     "@ps/fetch-worker": "workspace:*",
     "@ps/queue": "workspace:*",

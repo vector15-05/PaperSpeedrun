@@ -1,5 +1,6 @@
 # syntax=docker/dockerfile:1
-# Image for the pipeline workers (fetch, script, tts client, render) and make-reel.
+# Image for the pipeline workers (fetch, script, tts client, render), the API
+# and make-reel.
 # Build from the repo root:  docker build -f workers/Dockerfile .
 #
 # Alpine because it ships ImageMagick 7 (`magick`), like the dev machine.
@@ -11,6 +12,7 @@ ARG BUN_VERSION=1.4.2
 FROM oven/bun:${BUN_VERSION}-alpine AS deps
 WORKDIR /app
 COPY package.json bun.lock ./
+COPY apps/api/package.json apps/api/
 COPY packages/shared/package.json packages/shared/
 COPY packages/storage/package.json packages/storage/
 COPY packages/db/package.json packages/db/
@@ -47,6 +49,6 @@ ENV NODE_ENV=production \
 
 USER bun
 
-# `bun run <script>`: e.g. `worker fetch` (queue worker), `make-reel <id>`, `db:migrate`.
+# `bun run <script>`: e.g. `worker fetch` (queue worker), `api`, `make-reel <id>`, `db:migrate`.
 ENTRYPOINT ["bun", "run"]
 CMD ["make-reel"]

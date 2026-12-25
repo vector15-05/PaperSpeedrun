@@ -1,6 +1,6 @@
 import { Queue, type JobsOptions } from "bullmq";
 import { z } from "zod";
-import { requireConfig } from "@ps/shared";
+import { requireConfig, withTimeout } from "@ps/shared";
 
 // Workers use these from here, so this package alone owns the BullMQ version.
 export { UnrecoverableError, Worker } from "bullmq";
@@ -69,6 +69,11 @@ export function getQueue(stage: Stage): Queue<StagePayload> {
 
 export async function enqueue(stage: Stage, payload: StagePayload): Promise<void> {
   await getQueue(stage).add(stage, StagePayload.parse(payload), jobOptions(stage, payload.jobId));
+}
+
+/** Throws if Redis can't be reached. (Commands wait for Redis indefinitely, hence the timeout.) */
+export async function pingQueue(timeoutMs = 2000): Promise<void> {
+  await withTimeout(getQueue("fetch").count(), timeoutMs, "Redis ping");
 }
 
 export async function closeQueues(): Promise<void> {

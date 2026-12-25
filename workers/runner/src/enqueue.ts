@@ -1,5 +1,5 @@
 // Queue a paper from the command line:  bun run enqueue <arxiv-id-or-url>
-// Stands in for POST /jobs until the API exists (Phase 2, step 3).
+// Skips the API's dedupe and rate limits: for operators, not the public.
 import { closeDb, createJob, getDb } from "@ps/db";
 import { closeQueues, enqueue } from "@ps/queue";
 import { parseArxivId } from "@ps/shared";
@@ -13,6 +13,7 @@ if (!input) {
 try {
   const { id } = parseArxivId(input);
   const job = await createJob(getDb(), id);
+  if (!job) throw new Error(`${id} already has a queued or running job`);
   await enqueue("fetch", { jobId: job.id, arxivId: id });
   console.log(`[enqueue] job ${job.id} queued for ${id}`);
 } catch (error) {

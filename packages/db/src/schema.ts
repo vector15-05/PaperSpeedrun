@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { index, integer, jsonb, pgEnum, pgTable, real, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { index, integer, jsonb, pgEnum, pgTable, real, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 // Claude.md section 7, data model. Files (PDFs, audio, MP4s) stay in storage;
 // Postgres holds what the API and web app query: papers, jobs and reels.
@@ -39,11 +39,22 @@ export const jobs = pgTable(
     /** Attempts at the current stage (BullMQ retries count here). */
     attempts: integer("attempts").notNull().default(0),
     error: text("error"),
+    /** Salted hash of the submitter's IP, for the rate limit; never the raw IP. */
+    submitterHash: text("submitter_hash"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
     finishedAt: timestamp("finished_at", { withTimezone: true }),
   },
-  (table) => [index("jobs_arxiv_id_idx").on(table.arxivId), index("jobs_created_at_idx").on(table.createdAt)],
+  (table) => [
+    index("jobs_arxiv_id_idx").on(table.arxivId),
+    index("jobs_created_at_idx").on(table.createdAt),
+    index("jobs_submitter_created_idx").on(table.submitterHash, table.createdAt),
+    // At most one queued or running job per paper, so two submissions of the
+    // same paper can't race and write to the same storage folder.
+    uniqueIndex("jobs_one_active_per_paper")
+      .on(table.arxivId)
+      .where(sql`${table.status} not in ('done', 'failed')`),
+  ],
 );
 
 export const reels = pgTable(
