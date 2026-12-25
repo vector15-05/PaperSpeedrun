@@ -13,3 +13,6 @@ Claude.md
 assets/gameplay
 docs
 services
+**/.next
+**/*.tsbuildinfo
+apps/web/next-env.d.ts

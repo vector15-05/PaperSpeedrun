@@ -1,5 +1,7 @@
 import { createHmac } from "node:crypto";
-import express, { type ErrorRequestHandler } from "express";
+import express, { type ErrorRequestHandler, type Request } from "express";
+import { ipKeyGenerator, rateLimit } from "express-rate-limit";
+import helmet from "helmet";
 import { z } from "zod";
 import type { Job, ReelFilter, ReelWithPaper } from "@ps/db";
 import { InvalidArxivIdError, parseArxivId } from "@ps/shared";
@@ -54,9 +56,13 @@ class HttpError extends Error {
   }
 }
 
-/** A salted hash of the client's IP: enough to rate-limit, without storing the IP. */
+/**
+ * A salted hash of the client's IP: enough to rate-limit, without storing the IP.
+ * IPv4 addresses can arrive IPv6-mapped (::ffff:1.2.3.4); both forms count as one.
+ */
 export function hashIp(ip: string, salt: string): string {
-  return createHmac("sha256", salt).update(ip).digest("hex").slice(0, 32);
+  const normalized = ip.replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/i, "");
+  return createHmac("sha256", salt).update(normalized).digest("hex").slice(0, 32);
 }
 
 export function createApp(deps: ApiDeps) {
@@ -69,6 +75,38 @@ export function createApp(deps: ApiDeps) {
   app.disable("x-powered-by");
   // Behind Caddy, req.ip must come from X-Forwarded-For, but only from the hops we trust.
   app.set("trust proxy", config.TRUST_PROXY);
+
+  // Security headers. The API serves only JSON and video, so its pages may not
+  // run anything, be framed, or be loaded by other sites.
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        useDefaults: false,
+        directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"], baseUri: ["'none'"] },
+      },
+      frameguard: { action: "deny" },
+      referrerPolicy: { policy: "strict-origin-when-cross-origin" },
+      crossOriginResourcePolicy: { policy: "same-origin" },
+    }),
+  );
+
+  // A general per-IP limit on the JSON routes, on top of the per-hour job limit.
+  // Behind Caddy, requests without X-Forwarded-For come from inside the Compose
+  // network (the web app's server-side rendering), not from visitors.
+  const fromInside = (req: Request) => config.TRUST_PROXY > 0 && !req.headers["x-forwarded-for"];
+  const limiter = rateLimit({
+    windowMs: 60_000,
+    limit: config.REQUESTS_PER_IP_PER_MINUTE,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    keyGenerator: (req) => ipKeyGenerator(req.ip ?? "unknown"),
+    skip: fromInside,
+    handler: (_req, res) => {
+      res.status(429).json({ error: "Too many requests. Slow down and try again in a minute." });
+    },
+  });
+  app.use(["/jobs", "/reels"], limiter);
+
   app.use(express.json({ limit: "4kb" }));
 
   app.get("/healthz", (_req, res) => {

@@ -1,19 +1,29 @@
 # PaperSpeedrun in containers.
 #
-#   docker compose up -d                          # databases, migrations, API, workers, TTS
-#   curl -X POST localhost:3001/jobs -H 'content-type: application/json' -d '{"paper":"2312.00752"}'
+#   docker compose up -d                          # the whole site on http://localhost
 #   docker compose logs -f api worker-fetch worker-script worker-tts worker-render
 #
+#   docker compose run --rm worker seed-reel 1706.03762  # list a reel made with make-reel
 #   docker compose run --rm enqueue 2312.00752    # queue a paper, skipping the API's limits
 #   docker compose run --rm worker make-reel <id> # one paper without the queue
 #
-# Later steps add the web app and Caddy.
+# Production: set SITE_ADDRESS to the site's hostname in .env and Caddy gets an
+# HTTPS certificate for it (ports 80 and 443 must be reachable).
 
 name: paperspeedrun
+
+# Containers can't gain privileges (e.g. through setuid binaries), and the app
+# containers, which run as non-root users, drop every Linux capability.
+x-hardened: &hardened
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
 
 # Settings every pipeline container shares. Secrets (GEMINI_API_KEY...) come from
 # .env at runtime, never from the image; `environment` overrides .env's local paths.
 x-pipeline: &pipeline
+  <<: *hardened
   build:
     context: .
     dockerfile: workers/Dockerfile
@@ -35,6 +45,8 @@ x-pipeline: &pipeline
 services:
   postgres:
     image: postgres:17-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_USER: paperspeedrun
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paperspeedrun}
@@ -52,6 +64,8 @@ services:
 
   redis:
     image: redis:8-alpine
+    security_opt:
+      - no-new-privileges:true
     # BullMQ needs noeviction (Redis must never drop queued jobs to save memory);
     # appendonly keeps the queues across restarts.
     command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
@@ -77,6 +91,7 @@ services:
     restart: "no"
 
   tts:
+    <<: *hardened
     build: services/tts-service
     image: paperspeedrun-tts
     environment:
@@ -94,10 +109,11 @@ services:
       <<: *pipeline-env
       API_PORT: 3001
       GALLERY_EXTRA_IDS: ${GALLERY_EXTRA_IDS:-1706.03762}
+      TRUST_PROXY: 1 # Caddy
     volumes:
       - ./.data:/data:ro
     ports:
-      - 127.0.0.1:3001:3001
+      - 127.0.0.1:3001:3001 # for debugging from the host; the public way in is Caddy
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -108,6 +124,50 @@ services:
       interval: 10s
       timeout: 3s
       retries: 3
+    restart: unless-stopped
+
+  # The Next.js site. Server-side pages read from the API on the internal network.
+  web:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: paperspeedrun-web
+    environment:
+      API_URL: http://api:3001
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  # The only public entry point: HTTPS, then /api and /media to the API and the
+  # rest to the web app (deploy/Caddyfile).
+  caddy:
+    image: caddy:2-alpine
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE # ports 80 and 443
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - ${HTTP_PORT:-80}:80
+      - 443:443
+      - 443:443/udp # HTTP/3
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data # certificates: keep them, or Let's Encrypt rate limits hit
+      - caddy-config:/config
+    depends_on:
+      web:
+        condition: service_healthy
     restart: unless-stopped
 
   # One long-running worker per stage, all from the same image.
@@ -164,6 +224,8 @@ services:
     profiles: [tools]
 
 volumes:
+  caddy-config:
+  caddy-data:
   models:
   postgres:
   redis:

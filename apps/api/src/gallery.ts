@@ -1,4 +1,5 @@
 import type { Job, Reel, ReelWithPaper } from "@ps/db";
+import type { JobJson, JobStatus, ReelJson } from "./types.ts";
 
 // What the API sends back, and which reels the public gallery may list.
 
@@ -16,21 +17,6 @@ export function inGallery(license: string | null, arxivId: string, extraIds: str
   return extraIds.includes(arxivId) || (license !== null && galleryLicense.test(license));
 }
 
-export interface ReelJson {
-  id: string;
-  arxivId: string;
-  title: string;
-  authors: string[];
-  license: string | null;
-  absUrl: string;
-  videoUrl: string;
-  thumbnailUrl: string;
-  durationSeconds: number;
-  createdAt: string;
-  /** Listed in the public gallery; otherwise only reachable from its job's page. */
-  inGallery: boolean;
-}
-
 export function reelJson(reel: ReelWithPaper, mediaBaseUrl: string, extraIds: string[]): ReelJson {
   return {
     id: reel.id,
@@ -44,31 +30,30 @@ export function reelJson(reel: ReelWithPaper, mediaBaseUrl: string, extraIds: st
     durationSeconds: Math.round(reel.durationSeconds * 100) / 100,
     createdAt: reel.createdAt.toISOString(),
     inGallery: inGallery(reel.paper.license, reel.arxivId, extraIds),
+    knownIssues: reel.knownIssues,
   };
 }
 
-export interface JobJson {
-  id: string;
-  arxivId: string;
-  status: Job["status"];
-  currentStage: string | null;
-  attempts: number;
-  error: string | null;
-  createdAt: string;
-  updatedAt: string;
-  finishedAt: string | null;
-  /** Set once the job is done. */
-  reelId: string | null;
+/**
+ * A stage's error as the public may see it: file paths removed (they reveal the
+ * server's layout) and the length capped.
+ */
+export function publicError(error: string | null): string | null {
+  if (!error) return null;
+  // A path is two or more /segments not inside a URL (not after ":", "/" or a letter).
+  const redacted = error.replace(/(?<![\w:/.])(?:\/[\w.@+-]+){2,}\/?/g, "<path>");
+  return redacted.length > 500 ? `${redacted.slice(0, 500)}…` : redacted;
 }
 
 export function jobJson(job: Job, reel?: Pick<Reel, "id">): JobJson {
   return {
     id: job.id,
     arxivId: job.arxivId,
-    status: job.status,
+    // Fails to compile if the database gains a status the API types don't know.
+    status: job.status satisfies JobStatus,
     currentStage: job.currentStage,
     attempts: job.attempts,
-    error: job.error,
+    error: publicError(job.error),
     createdAt: job.createdAt.toISOString(),
     updatedAt: job.updatedAt.toISOString(),
     finishedAt: job.finishedAt?.toISOString() ?? null,

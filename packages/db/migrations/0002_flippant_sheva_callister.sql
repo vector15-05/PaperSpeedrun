@@ -1,0 +1,1 @@
+ALTER TABLE "reels" ADD COLUMN "known_issues" jsonb DEFAULT '[]'::jsonb NOT NULL;

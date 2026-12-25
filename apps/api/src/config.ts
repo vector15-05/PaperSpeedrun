@@ -4,6 +4,8 @@ import { z } from "zod";
 
 const Env = z.object({
   API_PORT: z.coerce.number().int().positive().default(3001),
+  /** API requests one IP may make per minute (job polling is 20 a minute per open tab). */
+  REQUESTS_PER_IP_PER_MINUTE: z.coerce.number().int().positive().default(120),
   /** New jobs one IP may start per hour. */
   JOBS_PER_IP_PER_HOUR: z.coerce.number().int().nonnegative().default(3),
   /** New jobs everyone together may start per 24 hours: caps the Gemini bill. */

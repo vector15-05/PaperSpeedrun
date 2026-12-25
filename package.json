@@ -8,12 +8,14 @@
     "workers/*"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/web",
     "test": "bun test",
     "make-reel": "bun scripts/make-reel.ts",
     "worker": "bun workers/runner/src/main.ts",
     "enqueue": "bun workers/runner/src/enqueue.ts",
+    "seed-reel": "bun scripts/seed-reel.ts",
     "api": "bun apps/api/src/main.ts",
+    "web": "bun run --cwd apps/web dev",
     "db:migrate": "bun packages/db/src/migrate.ts",
     "db:generate": "cd packages/db && bunx drizzle-kit generate",
     "stage:fetch": "bun workers/fetch/src/main.ts",
@@ -32,7 +34,8 @@
     "@ps/script-worker": "workspace:*",
     "@ps/shared": "workspace:*",
     "@ps/storage": "workspace:*",
-    "@ps/tts-worker": "workspace:*"
+    "@ps/tts-worker": "workspace:*",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
