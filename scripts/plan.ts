@@ -22,6 +22,14 @@ export function firstStageToRun(done: boolean[], from?: StageName): number {
   return from ? Math.min(missing, STAGES.indexOf(from)) : missing;
 }
 
+/**
+ * Stages whose outputs are out of date once `stage` has run again: every stage
+ * after it, since each was made from the outputs before it.
+ */
+export function stagesAfter(stage: StageName): StageName[] {
+  return STAGES.slice(STAGES.indexOf(stage) + 1);
+}
+
 export function isStageName(value: string): value is StageName {
   return (STAGES as readonly string[]).includes(value);
 }

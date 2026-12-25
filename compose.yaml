@@ -1,0 +1,169 @@
+# PaperSpeedrun in containers.
+#
+#   docker compose up -d                          # databases, migrations, API, workers, TTS
+#   curl -X POST localhost:3001/jobs -H 'content-type: application/json' -d '{"paper":"2312.00752"}'
+#   docker compose logs -f api worker-fetch worker-script worker-tts worker-render
+#
+#   docker compose run --rm enqueue 2312.00752    # queue a paper, skipping the API's limits
+#   docker compose run --rm worker make-reel <id> # one paper without the queue
+#
+# Later steps add the web app and Caddy.
+
+name: paperspeedrun
+
+# Settings every pipeline container shares. Secrets (GEMINI_API_KEY...) come from
+# .env at runtime, never from the image; `environment` overrides .env's local paths.
+x-pipeline: &pipeline
+  build:
+    context: .
+    dockerfile: workers/Dockerfile
+  image: paperspeedrun-worker
+  env_file:
+    - path: .env
+      required: false
+  environment: &pipeline-env
+    DATA_DIR: /data
+    GAMEPLAY_DIR: /gameplay
+    FONTS_DIR: /app/assets/fonts
+    TTS_URL: http://tts:8000
+    DATABASE_URL: postgres://paperspeedrun:${POSTGRES_PASSWORD:-paperspeedrun}@postgres:5432/paperspeedrun
+    REDIS_URL: redis://redis:6379
+  volumes:
+    - ./.data:/data # same folder as local runs, so stages can be resumed either way
+    - ./assets/gameplay:/gameplay:ro
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: paperspeedrun
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paperspeedrun}
+      POSTGRES_DB: paperspeedrun
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    ports:
+      - 127.0.0.1:5433:5432 # for psql from the host; 5432 is often taken
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperspeedrun -d paperspeedrun"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    # BullMQ needs noeviction (Redis must never drop queued jobs to save memory);
+    # appendonly keeps the queues across restarts.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis:/data
+    ports:
+      - 127.0.0.1:6380:6379
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # Applies database migrations once, then exits. The workers wait for it.
+  migrate:
+    <<: *pipeline
+    command: ["db:migrate"]
+    volumes: []
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  tts:
+    build: services/tts-service
+    image: paperspeedrun-tts
+    environment:
+      TTS_VOICE: ${TTS_VOICE:-af_heart}
+    volumes:
+      - models:/models # Kokoro weights, downloaded on first start
+    restart: unless-stopped
+
+  # The HTTP API: submits papers, reports job status, lists the gallery and
+  # serves reel files (read-only view of the data folder).
+  api:
+    <<: *pipeline
+    command: ["api"]
+    environment:
+      <<: *pipeline-env
+      API_PORT: 3001
+      GALLERY_EXTRA_IDS: ${GALLERY_EXTRA_IDS:-1706.03762}
+    volumes:
+      - ./.data:/data:ro
+    ports:
+      - 127.0.0.1:3001:3001
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bun", "-e", "const r = await fetch('http://127.0.0.1:3001/healthz'); process.exit(r.ok ? 0 : 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  # One long-running worker per stage, all from the same image.
+  worker-fetch: &stage-worker
+    <<: *pipeline
+    command: ["worker", "fetch"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    # Give a running stage time to finish when stopped, instead of killing it.
+    stop_grace_period: 30s
+
+  worker-script:
+    <<: *stage-worker
+    command: ["worker", "script"]
+
+  worker-tts:
+    <<: *stage-worker
+    command: ["worker", "tts"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      tts:
+        condition: service_healthy
+
+  worker-render:
+    <<: *stage-worker
+    command: ["worker", "render"]
+    stop_grace_period: 2m
+
+  # Tools: run on demand, not by `up`.
+  enqueue:
+    <<: *pipeline
+    entrypoint: ["bun", "run", "enqueue"]
+    command: []
+    volumes: []
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    profiles: [tools]
+
+  worker:
+    <<: *pipeline
+    depends_on:
+      tts:
+        condition: service_healthy
+    profiles: [tools]
+
+volumes:
+  models:
+  postgres:
+  redis:

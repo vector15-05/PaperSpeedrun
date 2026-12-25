@@ -14,7 +14,7 @@ import { runScript } from "@ps/script-worker";
 import { parseArxivId } from "@ps/shared";
 import { createStorage, stageKey } from "@ps/storage";
 import { runTts } from "@ps/tts-worker";
-import { firstStageToRun, isStageName, STAGE_OUTPUTS, STAGES, type StageName } from "./plan.ts";
+import { firstStageToRun, isStageName, STAGE_OUTPUTS, STAGES, stagesAfter, type StageName } from "./plan.ts";
 import { ensureTtsService, type TtsService } from "./tts-service.ts";
 
 const USAGE = `Usage: bun run make-reel <arxiv-id-or-url> [--from ${STAGES.join("|")}] [--force]`;
@@ -82,6 +82,9 @@ if (!toRun.length) {
       log(`── ${stage} ──`);
       const started = performance.now();
       await runStage(stage, id, tts);
+      // Later outputs were made from what this stage just replaced. Delete them
+      // now, so a failure further on can't leave an old reel that looks finished.
+      for (const later of stagesAfter(stage)) await storage.removePrefix(stageKey(id, later));
       timings.push([stage, (performance.now() - started) / 1000]);
     }
   } catch (error) {
@@ -98,7 +101,8 @@ if (!toRun.length) {
 }
 
 const reel = await storage.toLocalFile(stageKey(id, "render", "reel.mp4"));
-log(`reel: ${path.relative(process.cwd(), reel)}`);
+const relative = path.relative(process.cwd(), reel);
+log(`reel: ${relative.startsWith("..") ? reel : relative}`);
 
 async function runStage(stage: StageName, id: string, tts: TtsService | undefined): Promise<void> {
   switch (stage) {

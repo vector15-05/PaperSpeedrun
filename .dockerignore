@@ -1,0 +1,15 @@
+# Keep the build context small and keep secrets and private files out of images.
+.git
+.github
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+.data
+.env
+.env.*
+!.env.example
+Claude.md
+assets/gameplay
+docs
+services
