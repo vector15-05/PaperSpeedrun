@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;background:#0b0e14}
+  svg{display:block;font-family:"Google Sans Flex","Adwaita Sans",sans-serif}
+  .frame{fill:#0f131b;stroke:#3a4356;stroke-width:1.5;stroke-dasharray:8 6}
+  .sub{fill:#141225;stroke:#5b4b8a;stroke-width:1.2;stroke-dasharray:6 5}
+  .flabel{fill:#8b95a8;font-size:15px;font-weight:600;letter-spacing:.06em}
+  .box{stroke-width:2;rx:14}
+  .edge{fill:#221a0c;stroke:#f2b441}
+  .app{fill:#0e1a2c;stroke:#5aa2ff}
+  .data{fill:#0d2019;stroke:#3fcf8e}
+  .pipe{fill:#1b1430;stroke:#a487ff}
+  .ml{fill:#2a1220;stroke:#ff6fae}
+  .ext{fill:#161a22;stroke:#7d8799;stroke-dasharray:6 4}
+  .user{fill:#161a22;stroke:#c9d1e0}
+  .t{fill:#f1f4fa;font-size:21px;font-weight:700;text-anchor:middle}
+  .s{fill:#a5afc2;font-size:14px;text-anchor:middle}
+  .m{font-family:"JetBrainsMono NF",monospace}
+  .ar{stroke:#7f8aa0;stroke-width:2;fill:none;marker-end:url(#h)}
+  .ar2{stroke:#7f8aa0;stroke-width:2;fill:none;marker-end:url(#h);marker-start:url(#hs)}
+  .lab{fill:#c3cad8;font-size:13px;font-family:"JetBrainsMono NF",monospace;text-anchor:middle}
+  .title{fill:#f1f4fa;font-size:30px;font-weight:800}
+  .subtitle{fill:#8b95a8;font-size:16px}
+  .foot{fill:#7d8799;font-size:14px}
+</style></head><body>
+<svg width="1640" height="1290" viewBox="0 0 1640 1290" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8aa0"/></marker>
+    <marker id="hs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#7f8aa0"/></marker>
+  </defs>
+
+  <text class="title" x="40" y="58">PaperSpeedrun · architecture</text>
+  <text class="subtitle" x="40" y="86">arXiv paper → 60–90 s vertical reel · live at paperspeedrun.duckdns.org</text>
+
+  <!-- EC2 frame -->
+  <rect class="frame" x="260" y="120" width="1340" height="960" rx="20"/>
+  <text class="flabel" x="284" y="152">AWS EC2 · m7i-flex.large · UBUNTU 24.04 · DOCKER COMPOSE</text>
+
+  <!-- Browser -->
+  <rect class="box user" x="40" y="400" width="180" height="110" rx="14"/>
+  <text class="t" x="130" y="448">Browser</text>
+  <text class="s" x="130" y="474">visitor</text>
+  <text class="s m" x="130" y="545">DuckDNS name</text>
+  <text class="s m" x="130" y="565">→ Elastic IP</text>
+
+  <!-- Caddy -->
+  <rect class="box edge" x="300" y="380" width="220" height="150" rx="14"/>
+  <text class="t" x="410" y="430">Caddy</text>
+  <text class="s" x="410" y="458">reverse proxy</text>
+  <text class="s" x="410" y="480">HTTPS · Let's Encrypt</text>
+  <text class="s" x="410" y="502">security headers</text>
+
+  <!-- web / api -->
+  <rect class="box app" x="600" y="190" width="260" height="110" rx="14"/>
+  <text class="t" x="730" y="238">web</text>
+  <text class="s" x="730" y="264">Next.js 16 · gallery, jobs, reels</text>
+
+  <rect class="box app" x="600" y="400" width="260" height="120" rx="14"/>
+  <text class="t" x="730" y="446">api</text>
+  <text class="s" x="730" y="472">Express 5 · helmet</text>
+  <text class="s" x="730" y="494">rate limits · daily cap</text>
+
+  <!-- Redis / Postgres -->
+  <rect class="box data" x="960" y="400" width="260" height="120" rx="14"/>
+  <text class="t" x="1090" y="446">Redis</text>
+  <text class="s" x="1090" y="472">BullMQ stage queues</text>
+  <text class="s" x="1090" y="494">append-only, noeviction</text>
+
+  <rect class="box data" x="1300" y="400" width="260" height="120" rx="14"/>
+  <text class="t" x="1430" y="446">Postgres</text>
+  <text class="s" x="1430" y="472">jobs · papers · reels</text>
+  <text class="s" x="1430" y="494">Drizzle migrations</text>
+
+  <!-- .data volume -->
+  <rect class="box data" x="300" y="650" width="220" height="150" rx="14"/>
+  <text class="t" x="410" y="698">.data volume</text>
+  <text class="s m" x="410" y="726">papers/{id}/</text>
+  <text class="s m" x="410" y="748">fetch script</text>
+  <text class="s m" x="410" y="770">tts render</text>
+
+  <!-- pipeline -->
+  <rect class="sub" x="570" y="630" width="1000" height="420" rx="16"/>
+  <text class="flabel" x="592" y="660">PIPELINE WORKERS · ONE CONTAINER PER STAGE</text>
+
+  <rect class="box pipe" x="590" y="685" width="210" height="110" rx="14"/>
+  <text class="t" x="695" y="730">fetch</text>
+  <text class="s" x="695" y="756">PDF · figures · license</text>
+
+  <rect class="box pipe" x="840" y="685" width="210" height="110" rx="14"/>
+  <text class="t" x="945" y="730">script</text>
+  <text class="s" x="945" y="756">Gemini · checked JSON</text>
+
+  <rect class="box pipe" x="1090" y="685" width="210" height="110" rx="14"/>
+  <text class="t" x="1195" y="730">tts</text>
+  <text class="s" x="1195" y="756">voice + word timings</text>
+
+  <rect class="box pipe" x="1340" y="685" width="210" height="110" rx="14"/>
+  <text class="t" x="1445" y="730">render</text>
+  <text class="s" x="1445" y="756">ffmpeg · captions</text>
+  <text class="s" x="1445" y="776">Minecraft gameplay</text>
+
+  <rect class="box ml" x="1090" y="910" width="210" height="110" rx="14"/>
+  <text class="t" x="1195" y="955">Kokoro-82M</text>
+  <text class="s" x="1195" y="981">FastAPI TTS service</text>
+
+  <!-- externals -->
+  <rect class="box ext" x="590" y="1130" width="210" height="90" rx="14"/>
+  <text class="t" x="695" y="1170">arXiv</text>
+  <text class="s" x="695" y="1194">metadata + PDF</text>
+
+  <rect class="box ext" x="840" y="1130" width="210" height="90" rx="14"/>
+  <text class="t" x="945" y="1170">Gemini API</text>
+  <text class="s" x="945" y="1194">writes the script</text>
+
+  <!-- arrows -->
+  <line class="ar" x1="220" y1="455" x2="298" y2="455"/>
+  <text class="lab" x="259" y="440">HTTPS</text>
+
+  <path class="ar" d="M520 420 C 560 420, 560 245, 598 245"/>
+  <text class="lab" x="530" y="330" style="text-anchor:end">pages</text>
+
+  <line class="ar" x1="520" y1="460" x2="598" y2="460"/>
+  <text class="lab" x="560" y="448">/api</text>
+  <text class="lab" x="560" y="482">/media</text>
+
+  <line class="ar" x1="730" y1="300" x2="730" y2="398"/>
+  <text class="lab" x="790" y="354">SSR fetch</text>
+
+  <line class="ar" x1="860" y1="460" x2="958" y2="460"/>
+  <text class="lab" x="909" y="448">enqueue</text>
+
+  <path class="ar2" d="M820 400 C 820 345, 1430 345, 1430 398"/>
+  <text class="lab" x="1125" y="345">jobs · reels</text>
+
+  <path class="ar" d="M640 520 C 640 600, 560 690, 522 700"/>
+  <text class="lab" x="652" y="600" style="text-anchor:start">read-only</text>
+
+  <line class="ar2" x1="1090" y1="522" x2="1090" y2="628"/>
+  <text class="lab" x="1150" y="584">stage jobs</text>
+
+  <line class="ar" x1="1430" y1="628" x2="1430" y2="522"/>
+  <text class="lab" x="1500" y="584">job status</text>
+
+  <line class="ar2" x1="568" y1="760" x2="522" y2="760"/>
+
+  <line class="ar" x1="800" y1="740" x2="838" y2="740"/>
+  <line class="ar" x1="1050" y1="740" x2="1088" y2="740"/>
+  <line class="ar" x1="1300" y1="740" x2="1338" y2="740"/>
+
+  <line class="ar2" x1="1195" y1="797" x2="1195" y2="908"/>
+  <text class="lab" x="1250" y="860">HTTP</text>
+
+  <line class="ar" x1="695" y1="797" x2="695" y2="1128"/>
+  <line class="ar" x1="945" y1="797" x2="945" y2="1128"/>
+
+  <text class="foot" x="40" y="1262">Only Caddy is public (80/443). Every container: no-new-privileges, app containers drop all capabilities. Secrets live in .env on the server, never in images or git.</text>
+</svg>
+</body></html>

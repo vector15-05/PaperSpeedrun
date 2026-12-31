@@ -62,18 +62,9 @@ Each stage is a separate TypeScript worker that reads the previous stage's outpu
 
 The same stages run behind the public site as queue workers. Visitors browse the gallery, or submit a paper and watch its job move through the stages.
 
-```mermaid
-flowchart LR
-    B[Browser] -->|HTTPS| C[Caddy]
-    C -->|pages| W[web<br/>Next.js]
-    C -->|/api, /media| A[api<br/>Express]
-    W -->|server-side| A
-    A --> P[(Postgres<br/>jobs, papers, reels)]
-    A -->|stage-fetch| Q[(Redis<br/>BullMQ)]
-    Q --> F[fetch] --> S[script] --> T[tts] --> R[render]
-    K[tts-service] -.->|HTTP| T
-    F & S & T & R -.->|status| P
-```
+![PaperSpeedrun architecture: Caddy in front of the Next.js web app and Express API on one EC2 instance, Postgres and Redis behind them, and the fetch, script, tts and render workers reading BullMQ queues and sharing the .data volume](docs/architecture.png)
+
+<sub>Source: [docs/architecture.html](docs/architecture.html). To regenerate: `google-chrome --headless --force-device-scale-factor=2 --window-size=1640,1290 --screenshot=docs/architecture.png docs/architecture.html`</sub>
 
 - **One queue per stage.** A job carries only its ID and the arXiv ID; each worker reads what it needs from Postgres and storage, then queues the next stage itself. A failed stage is retried with exponential backoff without redoing the stages before it, since stages are idempotent. Workers are separate containers, so a slow render never holds up a fetch.
 - **Submissions.** The API parses the ID or link, returns the existing reel if there is one, joins the job already running for that paper if there is one, and otherwise creates a job. Limits: 3 new reels per IP per hour and 20 per day overall, which also caps Gemini spending. IPs are stored only as a salted hash.
@@ -140,6 +131,8 @@ packages/shared   zod schemas and config shared by every stage
 packages/storage  storage interface (local disk now, S3 later)
 compose.yaml      every service, with container hardening
 deploy/           Caddyfile and server setup, secrets and update scripts
+evals/            eval set: frozen scripts, claim labels, review and report tools
+docs/             architecture diagram (PNG and its HTML source)
 assets/fonts      Montserrat (SIL Open Font License)
 ```
 
