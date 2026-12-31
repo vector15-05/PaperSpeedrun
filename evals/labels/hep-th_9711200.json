@@ -1,0 +1,204 @@
+{
+  "arxivId": "hep-th/9711200",
+  "claims": [
+    {
+      "id": "0.1",
+      "segment": 0,
+      "span": "Quantum field theory and gravity have long seemed impossible to combine into one consistent mathematical framework.",
+      "claim": "Quantum field theory and gravity have long seemed impossible to unify.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "unsupported",
+        "quote": null,
+        "where": null,
+        "reasoning": "Common framing, but the paper doesn't say it; it starts from string theory and branes, not from the problem of unifying the two."
+      },
+      "decision": {
+        "label": "unsupported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z"
+      }
+    },
+    {
+      "id": "1.1",
+      "segment": 1,
+      "span": "Describing strongly interacting quantum particles is mathematically intractable",
+      "claim": "Strongly interacting quantum field theories are hard to calculate with.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "When the effective coupling gN becomes large we cannot trust perturbative calculations in the Yang-Mills theory",
+        "where": "Section 2",
+        "reasoning": "The paper says perturbative calculations fail at strong coupling."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z",
+        "note": "'Mathematically intractable' is stronger than 'we cannot trust perturbative calculations', but the meaning is kept."
+      }
+    },
+    {
+      "id": "1.2",
+      "segment": 1,
+      "span": "gravity notoriously resists the rules of quantum mechanics",
+      "claim": "Gravity is hard to make consistent with quantum mechanics.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "unsupported",
+        "quote": null,
+        "where": null,
+        "reasoning": "True as background, but the paper doesn't say it."
+      },
+      "decision": {
+        "label": "unsupported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z"
+      }
+    },
+    {
+      "id": "2.1",
+      "segment": 2,
+      "span": "The paper proposes a surprising bridge, known as a duality, between these two completely different worlds.",
+      "claim": "The paper proposes a duality between a quantum field theory and a theory with gravity.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "We conjecture that compactifications of M/string theory on various Anti-deSitter spacetimes is dual to various conformal field theories",
+        "where": "Abstract",
+        "reasoning": "Stated directly; the paper calls it 'a new form of “duality”'."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z"
+      }
+    },
+    {
+      "id": "3.1",
+      "segment": 3,
+      "span": "By studying stacks of multi-dimensional surfaces called branes, the author zooms in on their near-horizon geometry.",
+      "claim": "The argument studies stacks of branes and the geometry near their horizon.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "We take the limit where the field theory on the brane decouples from the bulk. At the same time we look at the near horizon geometry",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly; the main case is N parallel D3 branes."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z"
+      }
+    },
+    {
+      "id": "4.1",
+      "segment": 4,
+      "span": "A four-dimensional quantum field theory",
+      "claim": "A four-dimensional quantum field theory without gravity corresponds to string theory on a higher-dimensional Anti-de Sitter space.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "We are led to the conjecture that Type IIB string theory on (AdS5 × S 5 )N plus some",
+        "where": "Section 2",
+        "reasoning": "The conjecture is that IIB string theory on AdS5 x S5 is dual to 3+1 dimensional N=4 super-Yang-Mills, a field theory decoupled from gravity. The script states it as fact ('corresponds directly'); segment 2 already framed it as a proposal."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z"
+      }
+    },
+    {
+      "id": "4.2",
+      "segment": 4,
+      "span": "living on the boundary",
+      "claim": "The field theory lives on the boundary of the Anti-de Sitter space.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "unsupported",
+        "quote": null,
+        "where": null,
+        "reasoning": "The field theory living on the AdS boundary is the later standard picture (Witten; Gubser, Klebanov and Polyakov, 1998), not this paper's. Here the boundary appears only as unspecified 'boundary conditions (and possibly also some boundary degrees of freedom)'."
+      },
+      "decision": {
+        "label": "unsupported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z"
+      }
+    },
+    {
+      "id": "5.1",
+      "segment": 5,
+      "span": "When the number of branes is large, the radius of this curved universe grows as the fourth root of that number",
+      "claim": "The radius of the AdS space grows as the fourth root of the number of branes.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "In ten dimensional Planck units they are both proportional to N 1/4",
+        "where": "Section 2",
+        "reasoning": "Stated directly (in Planck units)."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z"
+      }
+    },
+    {
+      "id": "5.2",
+      "segment": 5,
+      "span": "turning difficult quantum interactions into solvable classical gravity",
+      "claim": "Where the field theory is strongly coupled, calculations can be done in classical (super)gravity instead.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "we can trust calculations in supergravity on (AdS5 × S 5 )N",
+        "where": "Section 2",
+        "reasoning": "The paper calls it a strong-weak coupling correspondence: when gN is large, perturbative Yang-Mills fails but supergravity can be trusted."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z"
+      }
+    },
+    {
+      "id": "6.1",
+      "segment": 6,
+      "span": "This suggests that extra dimensions and gravity can emerge from lower-dimensional quantum particles",
+      "claim": "Gravity in more dimensions is contained in a lower-dimensional quantum theory without gravity.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "We have started with a quantum theory and we have seen that it includes gravity",
+        "where": "Section 2",
+        "reasoning": "The paper says the field theory's Hilbert space includes supergravity states on the higher-dimensional AdS space. 'Emerge' is an interpretation, but a fair one."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z"
+      }
+    },
+    {
+      "id": "6.2",
+      "segment": 6,
+      "span": "specifying the exact boundary conditions remains an open challenge",
+      "claim": "The boundary conditions are left unspecified, as an open problem.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "We are not going to specify the boundary conditions in AdS, we leave this interesting problem for the future",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T13:19:52.424Z"
+      }
+    }
+  ]
+}

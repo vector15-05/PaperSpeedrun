@@ -1,0 +1,204 @@
+{
+  "arxivId": "2612.40729",
+  "claims": [
+    {
+      "id": "1.1",
+      "segment": 1,
+      "span": "Early on, project teams invest specialized skills and effort whose ultimate success depends on whether future funding is renewed or diverted to new opportunities.",
+      "claim": "The implementing team invests early in project-specific skills whose value depends on whether later funding continues or is reallocated.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "the implementing organization first develops skills, systems, or relationships whose value depends on continuation",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly; the abstract adds that the organization 'invests before later funds may be reallocated'."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z"
+      }
+    },
+    {
+      "id": "2.1",
+      "segment": 2,
+      "span": "private investors can purchase costly contractual guarantees to protect the project from being cancelled",
+      "claim": "A private investor can pay for contractual protection against the project's funding being reallocated.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Private and public providers may purchase protection against future reallocation",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly; the abstract calls it 'costly protection'. The paper says public providers can too, but the script doesn't say only private ones can."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z"
+      }
+    },
+    {
+      "id": "2.2",
+      "segment": 2,
+      "span": "To encourage that early effort",
+      "claim": "Protection encourages the team's early investment.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "the investor reduces protection, lowering investment and social welfare while increasing its financial surplus",
+        "where": "Abstract",
+        "reasoning": "The model has protection raising the team's investment: less protection lowers it."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z"
+      }
+    },
+    {
+      "id": "3.1",
+      "segment": 3,
+      "span": "You might expect that aligning private profits more closely with social goals would improve the outcome.",
+      "claim": "With protection held fixed, closer agreement between private and social goals improves welfare.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "greater agreement between private and social rankings weakly increases welfare with protection held fixed",
+        "where": "Abstract",
+        "reasoning": "The script frames it as an expectation to be overturned; the paper confirms it holds when protection doesn't change (weakly)."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z",
+        "note": "Implicit claim: the script states it as what 'you might expect', which the paper confirms before showing the twist."
+      }
+    },
+    {
+      "id": "3.2",
+      "segment": 3,
+      "span": "better alignment also changes the investor's outside alternatives",
+      "claim": "Closer alignment also changes the payoffs of the investor's alternative uses of the funds.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "changes the distribution of private outside payoffs",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z"
+      }
+    },
+    {
+      "id": "4.1",
+      "segment": 4,
+      "span": "The paper proves mathematically that the investor actually responds by reducing protection.",
+      "claim": "The paper proves that the investor responds to closer alignment by reducing protection.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "distorted",
+        "quote": "We derive a nonempty parameter region in which the investor reduces protection",
+        "where": "Abstract",
+        "reasoning": "The paper proves this only for a parameter region, within one payoff family, as a local comparison near full protection ('may also induce the investor to reduce protection'). The script presents it as how the investor responds in general."
+      },
+      "decision": {
+        "label": "distorted",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z"
+      }
+    },
+    {
+      "id": "4.2",
+      "segment": 4,
+      "span": "That pulls down early investment",
+      "claim": "Less protection lowers the team's early investment.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "lowering investment and social welfare while increasing its financial surplus",
+        "where": "Abstract",
+        "reasoning": "Stated directly, within the region of 4.1."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z"
+      }
+    },
+    {
+      "id": "4.3",
+      "segment": 4,
+      "span": "reduces social welfare",
+      "claim": "It also lowers social welfare.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "lowering investment and social welfare while increasing its financial surplus",
+        "where": "Abstract",
+        "reasoning": "Stated directly, within the region of 4.1."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z"
+      }
+    },
+    {
+      "id": "4.4",
+      "segment": 4,
+      "span": "even as the investor's own financial surplus increases",
+      "claim": "Meanwhile the investor's own financial surplus rises.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "its financial surplus rises while its chosen protection, induced investment, and social welfare fall",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly, within the region of 4.1."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z"
+      }
+    },
+    {
+      "id": "5.1",
+      "segment": 5,
+      "span": "As private welfare drops, the socially preferred provider can flip entirely, making a purpose-bound foundation or the government the better choice.",
+      "claim": "As social welfare under private financing falls, a foundation or the government can become the socially preferred provider.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "The preferred provider may consequently switch to philanthropy or government",
+        "where": "Abstract",
+        "reasoning": "Stated directly. 'Private welfare' is ambiguous, but the conclusion's 'privately financed social welfare then fall[s]' matches it."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z"
+      }
+    },
+    {
+      "id": "6.1",
+      "segment": 6,
+      "span": "An investor's willingness to finance a socially valuable project does not mean they are the right institution to control its future.",
+      "claim": "Being willing to finance a socially valuable project doesn't make a provider the right one to control its financing.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "a capital provider’s willingness to finance a socially valuable project leaves open whether that provider should control its financing",
+        "where": "Section 6 (Conclusion)",
+        "reasoning": "Near word for word."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.125Z"
+      }
+    }
+  ]
+}

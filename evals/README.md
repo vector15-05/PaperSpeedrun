@@ -1,8 +1,8 @@
 # Eval set
 
-Hand-labelled claims from PaperSpeedrun's scripts, used to measure how often a script states something the paper doesn't support. It's the baseline for the planned claim verification stage, and the yardstick for it: the verifier's labels will be scored against these.
+Labelled claims from PaperSpeedrun's scripts, used to measure how often a script states something the paper doesn't support. It's the baseline for the planned claim verification stage, and the yardstick for it: the verifier's labels will be scored against these.
 
-Results: [RESULTS.md](RESULTS.md) (generated; only claims a person has decided are counted).
+Results: [RESULTS.md](RESULTS.md) (generated from the label files; it says who made the decisions).
 
 ## What gets labelled
 
@@ -27,7 +27,14 @@ Each script is frozen in [`scripts/`](scripts/) with the model that wrote it, so
 
 ## Who decides
 
-An LLM proposes each claim's split, label and quote to save time; a person makes the final call on every label, and the file records both. The proposals here come from Claude (`claude-opus-5-6`), a different model family from the Gemini model that wrote the scripts, so it's less likely to share the writer's blind spots. Only the person's decisions count in the results; how often the proposals were kept is reported alongside them.
+Each claim records a proposal (split, label, quote, reasoning) and a final decision, with who made each. The design is that an LLM proposes and a person decides, so the decision is a real second look.
+
+**Current state: every decision so far was made by a model, `claude-opus-5-5`, not by hand.**
+
+- Mamba (2312.00752): proposed by `claude-opus-5-6`, then re-checked against the paper and decided by `claude-opus-5-5`. Every proposal was kept; two decision notes add evidence the proposal missed.
+- The other six papers: split, labelled and decided by `claude-opus-5-5` in one pass. The report doesn't count these as reviews.
+
+Both are Claude models, a different family from the Gemini models that wrote the scripts, so they're less likely to share the writer's blind spots. They can still share each other's. RESULTS.md says how many decisions a model made, and the numbers are provisional until a person has gone through them with `bun run eval:review <id> --all`. That command records `by: "human"` and replaces the model's decision.
 
 ## The papers
 
@@ -42,8 +49,9 @@ About 10 papers, mixing fields, lengths, and papers with and without figures.
 | 2404.19756 KAN | ML | gemini-3.8-flash | |
 | 2612.35475 scikit-bayes | Statistics / software | gemini-3.8-flash | Software paper, not a model |
 | 2612.40729 Financing Social Value | Economics | gemini-3.8-flash | Outside ML |
-
-Still to add: hep-th/9711200 (theoretical physics; plain TeX, so no figures), 1602.03837 (LIGO's first gravitational-wave detection), and a biology paper.
+| 2304.06661 Deterministic epidemic models overestimate R0 | Biology (epidemiology) | gemini-3.8-flash | Outside ML; CC BY |
+| 1602.03837 LIGO: Observation of Gravitational Waves | Physics (experimental) | gemini-3.8-flash | Big-collaboration results paper; no usable LaTeX, so no figures |
+| hep-th/9711200 Maldacena, AdS/CFT | Physics (theory) | gemini-3.8-flash | Highly technical; plain TeX, so no figures |
 
 The scripts were frozen as they were, so the set mixes two Gemini versions; the results table shows each script's model.
 
@@ -61,5 +69,6 @@ Quotes are checked against the paper's PDF in `DATA_DIR` (`.data/` locally), whi
 ## Limits
 
 - About 10 papers is a small sample: results always give counts with percentages.
-- One person labels; there's no second rater yet to measure agreement.
-- The labeller sees the proposed label, which can anchor their decision. The rate at which proposals were kept is reported so this is visible.
+- The labels are a model's, not yet checked by a person; there's no second rater yet to measure agreement.
+- A decider sees the proposed label, which can anchor the decision. The rate at which proposals were kept on review is reported so this is visible.
+- Splitting a script into claims is a judgement call, and the split affects the rate: the same script cut into more, smaller claims gives a different denominator.

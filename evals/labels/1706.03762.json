@@ -1,0 +1,330 @@
+{
+  "arxivId": "1706.03762",
+  "claims": [
+    {
+      "id": "1.1",
+      "segment": 1,
+      "span": "Standard translation models relied on recurrent networks",
+      "claim": "Before the Transformer, the standard machine translation models were recurrent networks.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "have been firmly established as state of the art approaches in sequence modeling and transduction problems such as language modeling and machine translation",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly about RNNs, LSTMs and GRUs."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "1.2",
+      "segment": 1,
+      "span": "process text sequentially",
+      "claim": "Recurrent networks process their input one position at a time.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "they generate a sequence of hidden states ht , as a function of the previous hidden state ht−1 and the input for position t",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "1.3",
+      "segment": 1,
+      "span": "training cannot easily run in parallel across long sequences",
+      "claim": "Their sequential computation stops training from being parallelised, which matters most for long sequences.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Near word for word."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "2.1",
+      "segment": 2,
+      "span": "the Transformer, an architecture relying entirely on self-attention",
+      "claim": "The Transformer relies entirely on attention, without recurrence.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly. The paper also says it dispenses with convolutions."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "2.2",
+      "segment": 2,
+      "span": "Self-attention connects all word positions directly",
+      "claim": "A self-attention layer connects every position to every other in a constant number of steps.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "a self-attention layer connects all positions with a constant number of sequentially executed operations",
+        "where": "Section 4",
+        "reasoning": "'Directly' is a fair plain-language version of a constant number of operations."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "2.3",
+      "segment": 2,
+      "span": "allowing parallel processing across the entire sentence",
+      "claim": "This lets the Transformer process a whole sequence in parallel.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "The Transformer allows for significantly more parallelization",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly; Section 4 compares O(1) sequential operations for self-attention with O(n) for recurrent layers."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "3.1",
+      "segment": 3,
+      "span": "It uses multi-head attention to analyze words from multiple perspectives simultaneously",
+      "claim": "Multi-head attention lets the model attend to different kinds of information at once.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions",
+        "where": "Section 3.2.2",
+        "reasoning": "'Multiple perspectives' is a plain-language version of different representation subspaces."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "3.2",
+      "segment": 3,
+      "span": "Scaled dot-product attention computes these word relationships efficiently using fast matrix multiplications",
+      "claim": "Dot-product attention is efficient because it runs as optimised matrix multiplication.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code",
+        "where": "Section 3.2.1",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "4.1",
+      "segment": 4,
+      "span": "This design easily captures long-distance connections",
+      "claim": "The Transformer makes long-range dependencies easier to learn.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "The shorter these paths between any combination of positions in the input and output sequences, the easier it is to learn long-range dependencies",
+        "where": "Section 4",
+        "reasoning": "The paper argues self-attention's constant path length makes long-range dependencies easier to learn. 'Easily captures' is a little stronger than the paper's argument, but keeps its meaning."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "4.2",
+      "segment": 4,
+      "span": "such as linking a pronoun back to its noun across a sentence",
+      "claim": "Attention heads link a pronoun back to the noun it refers to.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution",
+        "where": "Figure 4 (Appendix)",
+        "reasoning": "Figure 4 shows heads attending from 'its' to its referent. The paper hedges with 'apparently'; the script drops the hedge."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z",
+        "note": "Borderline only because the hedge ('apparently') is dropped; the example itself is the paper's."
+      }
+    },
+    {
+      "id": "5.1",
+      "segment": 5,
+      "span": "On English-to-German translation, the Transformer achieved a state-of-the-art score of 28.4 BLEU",
+      "claim": "On WMT 2014 English-to-German, the Transformer set a new state of the art of 28.4 BLEU.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "establishing a new state-of-the-art BLEU score of 28.4",
+        "where": "Section 6.1",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "5.2",
+      "segment": 5,
+      "span": "beating prior best models by over two BLEU",
+      "claim": "That beat the previous best models by more than 2 BLEU.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU",
+        "where": "Section 6.1",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "5.3",
+      "segment": 5,
+      "span": "On English-to-French, it reached 41.8 BLEU",
+      "claim": "On WMT 2014 English-to-French, the Transformer reached 41.8 BLEU.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "our model establishes a new single-model state-of-the-art BLEU score of 41.8",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "5.4",
+      "segment": 5,
+      "span": "after training for 3.5 days on eight GPUs",
+      "claim": "That took 3.5 days of training on eight GPUs.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "after training for 3.5 days on eight GPUs",
+        "where": "Abstract",
+        "reasoning": "Word for word."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "6.1",
+      "segment": 6,
+      "span": "By removing recurrent layers, the Transformer trains much faster",
+      "claim": "Without recurrent layers, the Transformer trains much faster than recurrent models.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers",
+        "where": "Section 7 (Conclusion)",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "6.2",
+      "segment": 6,
+      "span": "delivering higher quality across translation",
+      "claim": "The Transformer gives higher translation quality than earlier models.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "On both WMT 2014 English-to-German and WMT 2014 English-to-French translation tasks, we achieve a new state of the art.",
+        "where": "Section 7 (Conclusion)",
+        "reasoning": "Stated directly for both translation tasks."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "6.3",
+      "segment": 6,
+      "span": "higher quality across translation and parsing",
+      "claim": "The Transformer also gives higher quality than earlier models on English constituency parsing.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "distorted",
+        "quote": "yielding better results than all previously reported models with the exception of the Recurrent Neural Network Grammar",
+        "where": "Section 6.3",
+        "reasoning": "On parsing the Transformer beat most earlier models, not all of them: the Recurrent Neural Network Grammar did better. 'Higher quality across translation and parsing' puts parsing on a par with the state-of-the-art translation results."
+      },
+      "decision": {
+        "label": "distorted",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    },
+    {
+      "id": "7.1",
+      "segment": 7,
+      "span": "This shift to pure attention laid the foundation for modern language models.",
+      "claim": "The Transformer laid the foundation for modern language models.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "unsupported",
+        "quote": null,
+        "where": null,
+        "reasoning": "The paper doesn't say this, and couldn't have: it is a hindsight judgement about later work. The conclusion only says the authors are 'excited about the future of attention-based models'."
+      },
+      "decision": {
+        "label": "unsupported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:30:24.686Z"
+      }
+    }
+  ]
+}

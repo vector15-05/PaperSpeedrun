@@ -107,7 +107,21 @@ describe("metrics", () => {
   };
 
   test("counts only decided claims and tracks kept proposals", () => {
-    expect(tally(labels)).toEqual({ claims: 4, decided: 3, supported: 1, unsupported: 1, distorted: 1, proposalKept: 2 });
+    expect(tally(labels)).toEqual({
+      claims: 4,
+      decided: 3,
+      supported: 1,
+      unsupported: 1,
+      distorted: 1,
+      reviewed: 3,
+      proposalKept: 2,
+    });
+  });
+
+  test("a decision by the proposer itself isn't counted as a review", () => {
+    const self = { label: "supported", by: "test", at: "2026-12-31T00:00:00.000Z" } as const;
+    const t = tally({ arxivId: "2312.00752", claims: [claim({ decision: self })] });
+    expect(t).toMatchObject({ decided: 1, supported: 1, reviewed: 0, proposalKept: 0 });
   });
 
   test("error rate is unsupported plus distorted over decided", () => {

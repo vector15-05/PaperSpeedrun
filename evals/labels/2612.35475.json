@@ -1,0 +1,311 @@
+{
+  "arxivId": "2612.35475",
+  "claims": [
+    {
+      "id": "0.1",
+      "segment": 0,
+      "span": "Naive Bayes is famously fast",
+      "claim": "Naive Bayes is known for being fast.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "unsupported",
+        "quote": null,
+        "where": null,
+        "reasoning": "Widely believed, but the paper doesn't say it; it only times its own implementations against others."
+      },
+      "decision": {
+        "label": "unsupported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "0.2",
+      "segment": 0,
+      "span": "its assumption that every feature is completely independent",
+      "claim": "Naive Bayes assumes every feature is completely independent of the others.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "distorted",
+        "quote": "Semi-naive Bayesian classifiers relax the assumption of Naive Bayes (NB) that the attributes are independent given the class.",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "The assumption is conditional independence given the class, not complete independence. Dropping 'given the class' changes what the model assumes."
+      },
+      "decision": {
+        "label": "distorted",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "0.3",
+      "segment": 0,
+      "span": "often hurts accuracy",
+      "claim": "Naive Bayes's independence assumption often hurts its accuracy.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "unsupported",
+        "quote": null,
+        "where": null,
+        "reasoning": "The paper motivates semi-naive classifiers by relaxing the assumption, but never says the assumption hurts accuracy or how often."
+      },
+      "decision": {
+        "label": "unsupported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "1.1",
+      "segment": 1,
+      "span": "Semi-naive Bayesian network classifiers fix this by allowing dependencies between attributes",
+      "claim": "Semi-naive Bayesian classifiers allow dependencies between attributes.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Semi-naive Bayesian classifiers relax the assumption of Naive Bayes (NB) that the attributes are independent given the class.",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly; TAN, KDB and AnDE give attributes other attributes as parents."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "1.2",
+      "segment": 1,
+      "span": "existing tools are scattered across different programming languages",
+      "claim": "Existing implementations are spread across several languages, each covering only part of the family.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "scikit-bayes implements all of them and can keep continuous attributes Gaussian at any order, whereas the other implementations provide only one or a few",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Table 1 lists implementations in Python, R, Java and C++, each with only some of the models."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "1.3",
+      "segment": 1,
+      "span": "struggle with continuous data",
+      "claim": "Existing implementations handle continuous attributes poorly.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Apart from the Gaussian NB of Weka and scikit-learn, all work on discretised attributes",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Requiring discretisation is a fair reading of 'struggle with continuous data'."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "2.1",
+      "segment": 2,
+      "span": "A new open-source Python package called scikit-bayes",
+      "claim": "scikit-bayes is an open-source Python package.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "is distributed under a BSD-3 licence",
+        "where": "Abstract",
+        "reasoning": "BSD-3 is an open-source licence; the package is Python."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "2.2",
+      "segment": 2,
+      "span": "brings the entire family of semi-naive classifiers under a single, standard interface",
+      "claim": "scikit-bayes implements the whole family of semi-naive classifiers behind the scikit-learn interface.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "scikit-bayes provides a range of semi-naive Bayesian network classifiers in Python that conform to the scikit-learn API",
+        "where": "Abstract",
+        "reasoning": "The paper says it implements AnDE of all orders, AnJE, TAN and KDB with hybrids, which it calls 'all of them'."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "3.1",
+      "segment": 3,
+      "span": "reformulating complex attribute dependencies into standard Naive Bayes problems on relabelled data",
+      "claim": "scikit-bayes reduces estimating the attribute dependencies to Naive Bayes on relabelled data.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "They rely on reducing the estimation of all conditionals given attribute parents to Naive Bayes on suitably relabelled data",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "3.2",
+      "segment": 3,
+      "span": "allowing continuous features to stay Gaussian",
+      "claim": "This lets continuous attributes keep Gaussian distributions.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "so that continuous attributes can keep Gaussian conditionals whatever the order",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "4.1",
+      "segment": 4,
+      "span": "Across 104 benchmark datasets, scikit-bayes trains four to fifty-one times faster than seven existing tools",
+      "claim": "Over 104 datasets, scikit-bayes trains 4 to 51 times faster than seven other implementations.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "As a median, it trains 4 to 51 times faster than seven of these implementations",
+        "where": "Abstract",
+        "reasoning": "Stated directly; the script leaves out that these are medians."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "4.2",
+      "segment": 4,
+      "span": "over one hundred times faster than other Python alternatives",
+      "claim": "scikit-bayes trains more than 100 times faster than the other Python implementations.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "distorted",
+        "quote": "more than 100 times faster than bayesclass, pyAgrum and pgmpy",
+        "where": "Abstract",
+        "reasoning": "The 100x is against three named libraries. Other Python implementations in Table 1, endgame-ml and scikit-learn, are among the seven it beats by 4 to 51 times, so 'other Python alternatives' widens the comparison."
+      },
+      "decision": {
+        "label": "distorted",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "5.1",
+      "segment": 5,
+      "span": "its core routines are compiled with Numba",
+      "claim": "The core routines are compiled with Numba.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "The tables for each component are computed with Numba routines",
+        "where": "Section 2",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "5.2",
+      "segment": 5,
+      "span": "only track observed data values",
+      "claim": "Its tables only store values that occur in the training data.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "include only values of C̃ occurring in training, so the storage required is bounded by the data",
+        "where": "Section 2",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "5.3",
+      "segment": 5,
+      "span": "it scales robustly where rival libraries crash or run out of memory",
+      "claim": "scikit-bayes handles large datasets on which other libraries crash or run out of memory.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "scikit-bayes completed as many datasets as any other implementation",
+        "where": "Section 3",
+        "reasoning": "Appendix results list other implementations exceeding memory or crashing on the largest datasets (e.g. endgame-ml's dense tables 'exceeded available memory'), and the paper contrasts this with storage bounded by the data."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "6.1",
+      "segment": 6,
+      "span": "Importing the library requires a base memory footprint of around 240 megabytes",
+      "claim": "Loading the library takes about 240 MB before any data is read.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Python with Numba and scikit-learn loaded takes about 240 MB before any data is read",
+        "where": "Section 3",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    },
+    {
+      "id": "6.2",
+      "segment": 6,
+      "span": "peak memory remains under 300 megabytes in 85 percent of benchmark runs",
+      "claim": "Peak memory stays below 300 MB in 85% of the benchmark runs.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "its peak memory stays below 300 MB in 85% of the runs",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:34:06.971Z"
+      }
+    }
+  ]
+}

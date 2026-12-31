@@ -1,0 +1,239 @@
+{
+  "arxivId": "2305.18290",
+  "claims": [
+    {
+      "id": "0.1",
+      "segment": 0,
+      "span": "Teaching artificial intelligence to prefer helpful answers usually requires complex reinforcement learning",
+      "claim": "Aligning language models with human preferences is usually done with complex reinforcement learning.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF). However, RLHF is a complex and often unstable procedure",
+        "where": "Abstract",
+        "reasoning": "'Usually' for the paper's 'often' is a fair simplification."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "1.1",
+      "segment": 1,
+      "span": "aligning large language models, or LLMs, relies on reinforcement learning from human feedback, or RLHF",
+      "claim": "Current alignment of large language models relies on RLHF.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF)",
+        "where": "Abstract",
+        "reasoning": "Same passage as 0.1."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "1.2",
+      "segment": 1,
+      "span": "This requires training a separate reward scoring model",
+      "claim": "RLHF first trains a separate reward model.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "first fitting a reward model that reflects the human preferences",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "1.3",
+      "segment": 1,
+      "span": "running unstable reinforcement loops",
+      "claim": "The reinforcement learning step in RLHF is unstable.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "RLHF is a complex and often unstable procedure",
+        "where": "Abstract",
+        "reasoning": "The paper says 'often unstable'; dropping 'often' is a mild simplification."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "2.1",
+      "segment": 2,
+      "span": "your language model is secretly its own reward model",
+      "claim": "DPO shows that the language model being trained acts as its own (implicit) reward model.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "fitting an implicit reward model whose corresponding optimal policy can be extracted in closed form",
+        "where": "Figure 1 caption",
+        "reasoning": "This is the paper's title and central result."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "3.1",
+      "segment": 3,
+      "span": "By mathematically reparameterizing the reward in terms of policy probabilities",
+      "claim": "DPO rewrites the reward in terms of the policy's probabilities.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "DPO uses a change of variables to define the preference loss as a function of the policy directly",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly; Section 4 calls it a reparameterization."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "3.2",
+      "segment": 3,
+      "span": "DPO optimizes preferences directly using a simple binary classification loss",
+      "claim": "DPO optimises the preferences directly with a simple binary classification loss.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "DPO can therefore optimize a policy using a simple binary cross entropy objective",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Binary cross-entropy is a binary classification loss."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "3.3",
+      "segment": 3,
+      "span": "with no separate reward model",
+      "claim": "DPO doesn't train a separate reward model.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "DPO directly optimizes for the policy best satisfying the preferences with a simple classification objective",
+        "where": "Figure 1 caption",
+        "reasoning": "The reward model is implicit in the policy, so no separate one is trained."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "3.4",
+      "segment": 3,
+      "span": "and no reinforcement learning",
+      "claim": "DPO uses no reinforcement learning.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "a simple RL-free algorithm for training language models from preferences",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "4.1",
+      "segment": 4,
+      "span": "On Reddit summarization, DPO achieved a 61 percent win rate against human references",
+      "claim": "On Reddit TL;DR summarization, DPO's summaries beat the human-written reference summaries 61% of the time.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "We find that DPO has a win rate of approximately 61% at a temperature of 0.0",
+        "where": "Section 6, summarization results",
+        "reasoning": "The win rate is against the reference summaries in the test set, judged by GPT-4. The script leaves out 'approximately' and the GPT-4 judge."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "4.2",
+      "segment": 4,
+      "span": "beating traditional PPO-based RLHF at 57 percent",
+      "claim": "PPO-based RLHF reached a 57% win rate, below DPO.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "exceeding the performance of PPO at 57% at its optimal sampling temperature",
+        "where": "Section 6, summarization results",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "5.1",
+      "segment": 5,
+      "span": "It provides a much more stable and lightweight training recipe",
+      "claim": "DPO training is more stable and lighter-weight than RLHF.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "is stable, performant, and computationally lightweight",
+        "where": "Abstract",
+        "reasoning": "The paper calls DPO stable and lightweight, and RLHF 'complex and often unstable'."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    },
+    {
+      "id": "5.2",
+      "segment": 5,
+      "span": "scaling it to the largest frontier models remains an exciting open question",
+      "claim": "Whether DPO scales to the largest models is still an open question.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "exploration of scaling DPO to state-of-the-art models orders of magnitude larger is an exciting direction for future work",
+        "where": "Section 7 (Discussion)",
+        "reasoning": "Stated directly; the paper tests models up to 6B parameters."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.153Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "arxivId": "1602.03837",
+  "frozenAt": "2026-12-31T13:15:11.658Z",
+  "model": "gemini-3.8-flash",
+  "writtenAt": "2026-12-31T09:55:07.098Z",
+  "script": {
+    "arxivId": "1602.03837",
+    "title": "The First Direct Detection of Gravitational Waves",
+    "segments": [
+      {
+        "id": 0,
+        "text": "A century after Albert Einstein predicted ripples in space-time, humans have finally detected them directly.",
+        "figure": null
+      },
+      {
+        "id": 1,
+        "text": "Einstein predicted that massive accelerating objects create gravitational waves, but they stretch and squeeze space by amounts far smaller than an atomic nucleus, making detection seemingly impossible.",
+        "figure": null
+      },
+      {
+        "id": 2,
+        "text": "To catch these faint ripples, the Laser Interferometer Gravitational-Wave Observatory, known as LIGO, built two twin detectors thousands of kilometers apart.",
+        "figure": null
+      },
+      {
+        "id": 3,
+        "text": "Each detector bounces laser light down four-kilometer vacuum tubes to measure minuscule changes in distance caused by passing waves.",
+        "figure": null
+      },
+      {
+        "id": 4,
+        "text": "On September 14, 2015, both detectors recorded a matching signal from two colliding black holes, thirty-six and twenty-nine times the mass of our Sun.",
+        "figure": null
+      },
+      {
+        "id": 5,
+        "text": "They merged into a single black hole sixty-two times the Sun's mass, converting three solar masses of pure energy into gravitational waves.",
+        "figure": null
+      },
+      {
+        "id": 6,
+        "text": "The discovery confirmed general relativity in extreme conditions and proved that binary stellar-mass black holes actually exist.",
+        "figure": null
+      },
+      {
+        "id": 7,
+        "text": "By learning to sense vibrations in space-time, humanity has opened a completely new way to observe the universe.",
+        "figure": null
+      }
+    ],
+    "targetSeconds": 75
+  }
+}

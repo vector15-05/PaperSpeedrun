@@ -1,0 +1,53 @@
+{
+  "arxivId": "2304.06661",
+  "frozenAt": "2026-12-31T09:54:42.880Z",
+  "model": "gemini-3.8-flash",
+  "writtenAt": "2026-12-31T09:54:35.363Z",
+  "script": {
+    "arxivId": "2304.06661",
+    "title": "Why Early Epidemic Models Overestimate R0",
+    "segments": [
+      {
+        "id": 0,
+        "text": "Standard disease models often overestimate how contagious a new virus is during the earliest days of an outbreak.",
+        "figure": null
+      },
+      {
+        "id": 1,
+        "text": "Epidemiologists track the basic reproduction number, R zero, which is the average number of new cases caused by one infected person.",
+        "figure": null
+      },
+      {
+        "id": 2,
+        "text": "Early on, random chance means many outbreaks fizzle out quickly, while others explode into major epidemics.",
+        "figure": "fig2"
+      },
+      {
+        "id": 3,
+        "text": "Standard deterministic models average both outcomes together, making their expected growth curve look slower than any real epidemic we actually observe.",
+        "figure": "fig1"
+      },
+      {
+        "id": 4,
+        "text": "Because we only ever measure the major outbreaks, fitting standard models to real curves forces the estimated R zero to be too high, even when the true value is 1.5.",
+        "figure": "fig3"
+      },
+      {
+        "id": 5,
+        "text": "To fix this bias, researchers conditioned the early math on non-extinction, mathematically filtering out the outbreaks that die out.",
+        "figure": null
+      },
+      {
+        "id": 6,
+        "text": "Across 1 million simulated outbreaks, this conditioned model centered the estimates cleanly around the true R zero value.",
+        "figure": "fig4"
+      },
+      {
+        "id": 7,
+        "text": "Accounting for this survival bias ensures public health officials do not misjudge early transmission when tracking a new outbreak.",
+        "figure": null
+      }
+    ],
+    "targetSeconds": 75
+  }
+}

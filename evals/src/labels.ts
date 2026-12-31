@@ -44,8 +44,11 @@ export type Proposal = z.infer<typeof Proposal>;
 
 export const Decision = z.object({
   label: Label,
-  /** Always a person: the final call on every label is made by hand. */
-  by: z.literal("human"),
+  /**
+   * Who made the final call: "human" for a person (eval:review), otherwise the
+   * model's ID. Model decisions are counted but reported as not checked by a person.
+   */
+  by: z.string().min(1),
   at: z.iso.datetime(),
   note: z.string().min(1).optional(),
 });
@@ -60,7 +63,7 @@ export const Claim = z.object({
   /** The claim on its own, in plain words, so it can be checked by itself. */
   claim: z.string().min(1),
   proposal: Proposal,
-  /** null until a person has reviewed the claim. */
+  /** null until the claim has been decided. */
   decision: Decision.nullable(),
 });
 export type Claim = z.infer<typeof Claim>;
@@ -99,7 +102,7 @@ export function labelFileProblems(labels: LabelFile, frozen: FrozenScript): stri
   return problems;
 }
 
-/** The label that counts: the person's decision. Undecided claims don't count yet. */
+/** The label that counts: the final decision. Undecided claims don't count yet. */
 export function finalLabel(claim: Claim): Label | null {
   return claim.decision?.label ?? null;
 }

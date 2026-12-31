@@ -1,0 +1,205 @@
+{
+  "arxivId": "2404.19756",
+  "claims": [
+    {
+      "id": "1.1",
+      "segment": 1,
+      "span": "multi-layer perceptrons or MLPs, put fixed activation functions on neurons and learnable weights on connections",
+      "claim": "MLPs have fixed activation functions on neurons and learnable weights on the connections.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "while MLPs place fixed activation functions on nodes (“neurons”), KANs place learnable activation functions on edges (“weights”)",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly; Figure 0.1 shows the learnable linear weights on MLP edges."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z"
+      }
+    },
+    {
+      "id": "1.2",
+      "segment": 1,
+      "span": "making them opaque black boxes",
+      "claim": "MLPs are hard to interpret.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "MLPs consume almost all non-embedding parameters and are typically less interpretable (relative to attention layers) without post-analysis tools",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "The paper says MLPs are less interpretable, and its whole interpretability argument contrasts KANs with MLPs."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z",
+        "note": "Stronger than the paper ('opaque black boxes' for 'typically less interpretable'), but the meaning is kept."
+      }
+    },
+    {
+      "id": "2.1",
+      "segment": 2,
+      "span": "Kolmogorov-Arnold Networks, or KANs, flip this architecture completely.",
+      "claim": "KANs reverse the MLP design, putting the learnable functions on the connections instead of fixed ones on the neurons.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "While MLPs have fixed activation functions on nodes (“neurons”), KANs have learnable activation functions on edges (“weights”).",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z"
+      }
+    },
+    {
+      "id": "3.1",
+      "segment": 3,
+      "span": "They replace linear weights with learnable, flexible curves called splines placed on the connections",
+      "claim": "KANs replace every linear weight with a learnable spline on the connection.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "KANs have no linear weights at all – every weight parameter is replaced by a univariate function parametrized as a spline",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z"
+      }
+    },
+    {
+      "id": "3.2",
+      "segment": 3,
+      "span": "while the neurons simply add incoming signals together",
+      "claim": "KAN neurons just sum their inputs.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "KANs’ nodes simply sum incoming signals without applying any non-linearities",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Word for word."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z"
+      }
+    },
+    {
+      "id": "4.1",
+      "segment": 4,
+      "span": "By simplifying and pruning these connections",
+      "claim": "KANs can be simplified by sparsifying and pruning them.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "After training with sparsification penalty, we may also want to prune the network to a smaller subnetwork",
+        "where": "Section 2.5.1",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z"
+      }
+    },
+    {
+      "id": "4.2",
+      "segment": 4,
+      "span": "researchers can convert the network into exact symbolic formulas that scientists can inspect",
+      "claim": "A trained KAN can be turned into an exact symbolic formula.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "when we see the loss dropping to machine precision, we know that we have found the correct symbolic expression",
+        "where": "Section 2.5.2 (worked example)",
+        "reasoning": "The paper's worked example recovers the true formula. It works when the activations really are symbolic functions and the user (or suggest_symbolic) picks the right ones; the script leaves that condition out but doesn't claim it always works."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z",
+        "note": "Borderline on 'exact': the paper gets the exact formula in its examples, conditionally."
+      }
+    },
+    {
+      "id": "5.1",
+      "segment": 5,
+      "span": "In tests solving a Poisson differential equation, a KAN with about one hundred parameters was one hundred times more accurate than an MLP with ten thousand parameters",
+      "claim": "On a Poisson equation, a KAN with about 100 parameters was 100x more accurate than an MLP with about 10,000.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "A 2-Layer width-10 KAN is 100 times more accurate than a 4-Layer width-100 MLP",
+        "where": "Section 3.4",
+        "reasoning": "Stated directly; the same sentence gives 10^2 vs 10^4 parameters and 10^-7 vs 10^-5 MSE."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z"
+      }
+    },
+    {
+      "id": "6.1",
+      "segment": 6,
+      "span": "The main trade-off is efficiency",
+      "claim": "KANs' main drawback is slow training.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Currently, the biggest bottleneck of KANs lies in its slow training",
+        "where": "Section 6 (Discussion)",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z"
+      }
+    },
+    {
+      "id": "6.2",
+      "segment": 6,
+      "span": "KANs are currently about ten times slower to train than traditional networks",
+      "claim": "KANs train about 10x slower than MLPs.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "KANs are usually 10x slower than MLPs, given the same number of parameters",
+        "where": "Section 6 (Discussion)",
+        "reasoning": "Stated directly. The paper adds it didn't try hard to optimise speed."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z"
+      }
+    },
+    {
+      "id": "7.1",
+      "segment": 7,
+      "span": "they offer a promising, transparent alternative for discovering mathematical and physical laws",
+      "claim": "KANs are a promising, interpretable tool for discovering mathematical and physical laws.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "KANs are shown to be useful “collaborators” helping scientists (re)discover mathematical and physical laws",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:35:28.098Z"
+      }
+    }
+  ]
+}

@@ -5,17 +5,19 @@ import { finalLabel, type LabelFile } from "./labels.ts";
 
 export interface Tally {
   claims: number;
-  /** Claims a person has made the final call on; only these count in the rates. */
+  /** Claims with a final call; only these count in the rates. */
   decided: number;
   supported: number;
   unsupported: number;
   distorted: number;
-  /** Decided claims where the person kept the proposed label. */
+  /** Decided claims whose decider wasn't the proposer: a real second look. */
+  reviewed: number;
+  /** Reviewed claims where the decider kept the proposed label. */
   proposalKept: number;
 }
 
 export function emptyTally(): Tally {
-  return { claims: 0, decided: 0, supported: 0, unsupported: 0, distorted: 0, proposalKept: 0 };
+  return { claims: 0, decided: 0, supported: 0, unsupported: 0, distorted: 0, reviewed: 0, proposalKept: 0 };
 }
 
 export function tally(labels: LabelFile): Tally {
@@ -26,6 +28,8 @@ export function tally(labels: LabelFile): Tally {
     if (label === null) continue;
     t.decided++;
     t[label]++;
+    if (claim.decision!.by === claim.proposal.by) continue;
+    t.reviewed++;
     if (label === claim.proposal.label) t.proposalKept++;
   }
   return t;
@@ -38,6 +42,7 @@ export function addTallies(a: Tally, b: Tally): Tally {
     supported: a.supported + b.supported,
     unsupported: a.unsupported + b.unsupported,
     distorted: a.distorted + b.distorted,
+    reviewed: a.reviewed + b.reviewed,
     proposalKept: a.proposalKept + b.proposalKept,
   };
 }

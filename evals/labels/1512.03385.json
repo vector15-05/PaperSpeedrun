@@ -1,0 +1,313 @@
+{
+  "arxivId": "1512.03385",
+  "claims": [
+    {
+      "id": "0.1",
+      "segment": 0,
+      "span": "deeper models often performed worse",
+      "claim": "Adding layers to a plain network can make it perform worse.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "with the network depth increasing, accuracy gets saturated (which might be unsurprising) and then degrades rapidly",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "This is the paper's degradation problem."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "1.1",
+      "segment": 1,
+      "span": "This was not overfitting.",
+      "claim": "The drop in accuracy with depth is not caused by overfitting.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Unexpectedly, such degradation is not caused by overfitting",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "1.2",
+      "segment": 1,
+      "span": "The deeper networks actually had higher training error",
+      "claim": "The deeper plain networks had higher training error than the shallower ones.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "adding more layers to a suitably deep model leads to higher training error",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly; Figure 1 shows it for 20 and 56 layers."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "1.3",
+      "segment": 1,
+      "span": "because standard optimization methods struggled to train them",
+      "claim": "The cause is that the usual optimisers struggle to train the deeper networks.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "The degradation (of training accuracy) indicates that not all systems are similarly easy to optimize",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "The paper argues a deeper model has a solution at least as good as the shallow one, but 'our current solvers on hand are unable to find' it."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "2.1",
+      "segment": 2,
+      "span": "the authors introduced residual learning",
+      "claim": "The paper introduces residual learning.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "We present a residual learning framework to ease the training of networks that are substantially deeper than those used previously",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "2.2",
+      "segment": 2,
+      "span": "stacked layers learn only the residual difference relative to their input",
+      "claim": "Stacked layers learn a residual relative to their input instead of a whole new mapping.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "3.1",
+      "segment": 3,
+      "span": "shortcut connections that pass the input straight through",
+      "claim": "Shortcut connections pass the input through unchanged.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "our identity shortcuts are never closed, and all information is always passed through",
+        "where": "Section 2 (Related Work)",
+        "reasoning": "Stated directly; these are identity shortcuts."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "3.2",
+      "segment": 3,
+      "span": "The layers only need to learn small adjustments",
+      "claim": "The layers end up learning small adjustments to the input.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "the learned residual functions in general have small responses",
+        "where": "Section 3.1",
+        "reasoning": "The paper argues it is easier to learn 'perturbations with reference to an identity mapping' and shows (Fig. 7) that the residuals are small."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "3.3",
+      "segment": 3,
+      "span": "adding zero extra parameters",
+      "claim": "The shortcut connections add no parameters.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Identity shortcut connections add neither extra parameter nor computational complexity",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated for identity shortcuts, which is what the script describes. Projection shortcuts, used in some variants when dimensions change, do add parameters."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "4.1",
+      "segment": 4,
+      "span": "By using bottleneck blocks to save computation",
+      "claim": "Bottleneck blocks are used to reduce computation.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Because of concerns on the training time that we can afford, we modify the building block as a bottleneck design",
+        "where": "Section 4.1",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "4.2",
+      "segment": 4,
+      "span": "they built networks up to one hundred fifty-two layers",
+      "claim": "The residual networks go up to 152 layers.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "we evaluate residual nets with a depth of up to 152 layers",
+        "where": "Abstract",
+        "reasoning": "Stated directly for ImageNet (CIFAR-10 models go further, to 1202 layers)."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "4.3",
+      "segment": 4,
+      "span": "eight times deeper than previous models",
+      "claim": "152 layers is eight times deeper than previous models.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "distorted",
+        "quote": "we evaluate residual nets with a depth of up to 152 layers—8× deeper than VGG nets",
+        "where": "Abstract",
+        "reasoning": "The 8x is against VGG (19 layers), not previous models in general: GoogLeNet, also earlier, had 22 layers, and the paper discusses highway networks with over 100 layers. The paper does say it is 'the deepest network ever presented on ImageNet'."
+      },
+      "decision": {
+        "label": "distorted",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z",
+        "note": "Borderline: the comparison is widened from VGG to all previous models."
+      }
+    },
+    {
+      "id": "5.1",
+      "segment": 5,
+      "span": "an ensemble of these residual networks achieved a 3.57 percent top-five error",
+      "claim": "An ensemble of residual networks reached 3.57% top-5 error on ImageNet.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "This leads to 3.57% top-5 error on the test set",
+        "where": "Section 4.1",
+        "reasoning": "Stated directly (Table 5)."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "5.2",
+      "segment": 5,
+      "span": "winning first place in the 2015 competition",
+      "claim": "It won first place in the ILSVRC 2015 classification task.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "This result won the 1st place on the ILSVRC 2015 classification task",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "6.1",
+      "segment": 6,
+      "span": "delivered a 28 percent relative boost in object detection on COCO",
+      "claim": "The learned features gave a 28% relative improvement in COCO object detection.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "we obtain a 28% relative improvement on the COCO object detection dataset",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    },
+    {
+      "id": "6.2",
+      "segment": 6,
+      "span": "though scaling past one thousand layers caused overfitting",
+      "claim": "Making the networks deeper than 1000 layers caused overfitting.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "distorted",
+        "quote": "We argue that this is because of overfitting. The 1202-layer network may be unnecessarily large (19.4M) for this small dataset.",
+        "where": "Section 4.2",
+        "reasoning": "The paper reports this for CIFAR-10 only, hedges it ('we argue'), and puts it down to the dataset being small. Placed after the COCO result, the script presents it as a general limit on depth."
+      },
+      "decision": {
+        "label": "distorted",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z",
+        "note": "Borderline: the fact is the paper's, but its scope (one small dataset) and hedge are dropped."
+      }
+    },
+    {
+      "id": "7.1",
+      "segment": 7,
+      "span": "Residual shortcuts proved that extremely deep networks could finally be trained effectively.",
+      "claim": "Residual connections make very deep networks trainable.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "these residual networks are easier to optimize, and can gain accuracy from considerably increased depth",
+        "where": "Abstract",
+        "reasoning": "The paper's central claim; 'proved' is strong but the paper presents comprehensive evidence for it."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:31:33.868Z"
+      }
+    }
+  ]
+}

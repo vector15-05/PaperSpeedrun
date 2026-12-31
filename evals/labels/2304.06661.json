@@ -1,0 +1,204 @@
+{
+  "arxivId": "2304.06661",
+  "claims": [
+    {
+      "id": "0.1",
+      "segment": 0,
+      "span": "Standard disease models often overestimate how contagious a new virus is during the earliest days of an outbreak.",
+      "claim": "Standard deterministic epidemic models tend to overestimate R0 when fitted early in an outbreak.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "a class of existing methods for estimating R0 from incidence data early in the epidemic can lead to an over-estimation of this quantity",
+        "where": "Abstract",
+        "reasoning": "Stated directly. The paper adds that it matters when there are few initial infections or R0 is close to 1, which 'earliest days' roughly covers."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z"
+      }
+    },
+    {
+      "id": "1.1",
+      "segment": 1,
+      "span": "the basic reproduction number, R zero, which is the average number of new cases caused by one infected person",
+      "claim": "R0 is the average number of new infections caused by one infected person.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "The basic reproduction number, R0 , is the average number of secondary infections per primary infection in an otherwise susceptible population",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly, minus 'in an otherwise susceptible population'."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z"
+      }
+    },
+    {
+      "id": "2.1",
+      "segment": 2,
+      "span": "Early on, random chance means many outbreaks fizzle out quickly, while others explode into major epidemics.",
+      "claim": "By chance, some outbreaks die out early while others become major epidemics.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "a group of realisations generate major outbreaks while others go extinct in the early phase",
+        "where": "Section 2",
+        "reasoning": "Stated directly (Figure 2's bimodal final sizes)."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z"
+      }
+    },
+    {
+      "id": "3.1",
+      "segment": 3,
+      "span": "Standard deterministic models average both outcomes together",
+      "claim": "Deterministic models effectively average over outbreaks that die out and ones that take off.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "SIS deterministic models implicitly average over both major and minor outbreaks during their early phases",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z"
+      }
+    },
+    {
+      "id": "3.2",
+      "segment": 3,
+      "span": "making their expected growth curve look slower than any real epidemic we actually observe",
+      "claim": "The averaged curve grows more slowly than the epidemics we actually observe.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "The average of 10,000 simulations (solid line) and those conditioned on major outbreaks (dashed line)",
+        "where": "Figure 1",
+        "reasoning": "Figure 1 shows the average over all outbreaks rising more slowly than the average of major outbreaks, which are the ones observed."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z",
+        "note": "'Slower than any real epidemic' is stronger than the paper: it compares averages, not every single outbreak. The meaning is kept."
+      }
+    },
+    {
+      "id": "4.1",
+      "segment": 4,
+      "span": "we only ever measure the major outbreaks",
+      "claim": "The epidemics we observe are always major outbreaks.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "an observed epidemic is necessarily a major outbreak and therefore corresponds to an implicit conditioning on major outbreaks",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z"
+      }
+    },
+    {
+      "id": "4.2",
+      "segment": 4,
+      "span": "fitting standard models to real curves forces the estimated R zero to be too high",
+      "claim": "Fitting standard models to observed epidemic curves gives estimates of R0 that are too high.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "fitting mean-field SIS and SIR models (or the simple BD model) to major real outbreak data will have a tendency to overestimate the transmission rate and overestimate R0",
+        "where": "Section 2",
+        "reasoning": "Stated directly; 'forces' is stronger than 'a tendency', but the bias is the paper's result."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z"
+      }
+    },
+    {
+      "id": "4.3",
+      "segment": 4,
+      "span": "even when the true value is 1.5",
+      "claim": "The overestimate appears in simulations where the true R0 is 1.5.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "Both distributions clearly show an upward bias in the estimates with respect to the “true” value of R0 = 1.5 used to generate the stochastic simulations",
+        "where": "Section 2, Figure 3",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z"
+      }
+    },
+    {
+      "id": "5.1",
+      "segment": 5,
+      "span": "researchers conditioned the early math on non-extinction, mathematically filtering out the outbreaks that die out",
+      "claim": "The fix is a model conditioned on the outbreak not dying out.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "we consider a birth-death process conditioned on major outbreaks which we approximate by conditioning on non-extinction",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z"
+      }
+    },
+    {
+      "id": "6.1",
+      "segment": 6,
+      "span": "Across 1 million simulated outbreaks, this conditioned model centered the estimates cleanly around the true R zero value.",
+      "claim": "Fitted to a million simulated outbreaks, the conditioned model's R0 estimates centre on the true value.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "supported",
+        "quote": "we can see in Fig. 4b that the distribution of estimated R0 values is centred around the true value",
+        "where": "Section 3, Figure 4",
+        "reasoning": "Stated directly; the Figure 4 caption says the fits are to 1 million major outbreaks."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z"
+      }
+    },
+    {
+      "id": "7.1",
+      "segment": 7,
+      "span": "Accounting for this survival bias ensures public health officials do not misjudge early transmission when tracking a new outbreak.",
+      "claim": "Correcting for this bias ensures public health officials don't misjudge early transmission.",
+      "proposal": {
+        "by": "claude-opus-5-5",
+        "label": "distorted",
+        "quote": "we can more reliably estimate the basic reproduction number from an observed epidemic trajectory",
+        "where": "Abstract",
+        "reasoning": "The paper claims more reliable estimates, shown in simulation; it says nothing about public health officials and makes no guarantee. 'Ensures ... do not misjudge' turns an improvement into a certainty about real-world use."
+      },
+      "decision": {
+        "label": "distorted",
+        "by": "claude-opus-5-5",
+        "at": "2026-12-31T09:55:26.292Z"
+      }
+    }
+  ]
+}

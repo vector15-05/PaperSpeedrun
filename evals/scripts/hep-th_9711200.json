@@ -1,0 +1,53 @@
+{
+  "arxivId": "hep-th/9711200",
+  "frozenAt": "2026-12-31T13:19:13.697Z",
+  "model": "gemini-3.8-flash",
+  "writtenAt": "2026-12-31T13:18:54.047Z",
+  "script": {
+    "arxivId": "hep-th/9711200",
+    "title": "How Quantum Fields and Gravity Are the Same",
+    "segments": [
+      {
+        "id": 0,
+        "text": "Quantum field theory and gravity have long seemed impossible to combine into one consistent mathematical framework.",
+        "figure": null
+      },
+      {
+        "id": 1,
+        "text": "Describing strongly interacting quantum particles is mathematically intractable, while gravity notoriously resists the rules of quantum mechanics.",
+        "figure": null
+      },
+      {
+        "id": 2,
+        "text": "The paper proposes a surprising bridge, known as a duality, between these two completely different worlds.",
+        "figure": null
+      },
+      {
+        "id": 3,
+        "text": "By studying stacks of multi-dimensional surfaces called branes, the author zooms in on their near-horizon geometry.",
+        "figure": null
+      },
+      {
+        "id": 4,
+        "text": "A four-dimensional quantum field theory living on the boundary without gravity corresponds directly to string theory inside a curved, higher-dimensional Anti-de Sitter space.",
+        "figure": null
+      },
+      {
+        "id": 5,
+        "text": "When the number of branes is large, the radius of this curved universe grows as the fourth root of that number, turning difficult quantum interactions into solvable classical gravity.",
+        "figure": null
+      },
+      {
+        "id": 6,
+        "text": "This suggests that extra dimensions and gravity can emerge from lower-dimensional quantum particles, although specifying the exact boundary conditions remains an open challenge.",
+        "figure": null
+      },
+      {
+        "id": 7,
+        "text": "It shows that gravity and quantum particles may be two sides of the very same coin.",
+        "figure": null
+      }
+    ],
+    "targetSeconds": 75
+  }
+}
