@@ -1,0 +1,53 @@
+{
+  "arxivId": "1512.03385",
+  "frozenAt": "2026-12-31T01:07:47.612Z",
+  "model": "gemini-3.8-flash",
+  "writtenAt": "2026-12-25T09:50:33.131Z",
+  "script": {
+    "arxivId": "1512.03385",
+    "title": "How Skip Connections Fixed Deep Neural Networks",
+    "segments": [
+      {
+        "id": 0,
+        "text": "Stacking more layers onto a neural network should make it smarter, but researchers discovered that deeper models often performed worse.",
+        "figure": null
+      },
+      {
+        "id": 1,
+        "text": "This was not overfitting. The deeper networks actually had higher training error, because standard optimization methods struggled to train them.",
+        "figure": "fig1"
+      },
+      {
+        "id": 2,
+        "text": "To solve this, the authors introduced residual learning. Instead of learning an entirely new mapping, stacked layers learn only the residual difference relative to their input.",
+        "figure": null
+      },
+      {
+        "id": 3,
+        "text": "This is done with shortcut connections that pass the input straight through. The layers only need to learn small adjustments, adding zero extra parameters.",
+        "figure": "fig2"
+      },
+      {
+        "id": 4,
+        "text": "By using bottleneck blocks to save computation, they built networks up to one hundred fifty-two layers, eight times deeper than previous models.",
+        "figure": "fig5"
+      },
+      {
+        "id": 5,
+        "text": "On ImageNet, an ensemble of these residual networks achieved a 3.57 percent top-five error, winning first place in the 2015 competition.",
+        "figure": null
+      },
+      {
+        "id": 6,
+        "text": "The learned representations also delivered a 28 percent relative boost in object detection on COCO, though scaling past one thousand layers caused overfitting.",
+        "figure": null
+      },
+      {
+        "id": 7,
+        "text": "Residual shortcuts proved that extremely deep networks could finally be trained effectively.",
+        "figure": null
+      }
+    ],
+    "targetSeconds": 75
+  }
+}

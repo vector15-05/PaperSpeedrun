@@ -1,0 +1,53 @@
+{
+  "arxivId": "1706.03762",
+  "frozenAt": "2026-12-31T01:07:47.613Z",
+  "model": "gemini-3.6-flash",
+  "writtenAt": "2026-12-23T05:30:05.845Z",
+  "script": {
+    "arxivId": "1706.03762",
+    "title": "Replacing Recurrent Networks with Pure Attention",
+    "segments": [
+      {
+        "id": 0,
+        "text": "What if machine translation models could process entire sentences all at once instead of word by word?",
+        "figure": null
+      },
+      {
+        "id": 1,
+        "text": "Standard translation models relied on recurrent networks that process text sequentially. This creates a bottleneck because training cannot easily run in parallel across long sequences.",
+        "figure": null
+      },
+      {
+        "id": 2,
+        "text": "Researchers introduced the Transformer, an architecture relying entirely on self-attention. Self-attention connects all word positions directly, allowing parallel processing across the entire sentence.",
+        "figure": "fig1"
+      },
+      {
+        "id": 3,
+        "text": "It uses multi-head attention to analyze words from multiple perspectives simultaneously. Scaled dot-product attention computes these word relationships efficiently using fast matrix multiplications.",
+        "figure": "fig2"
+      },
+      {
+        "id": 4,
+        "text": "This design easily captures long-distance connections, such as linking a pronoun back to its noun across a sentence.",
+        "figure": "fig4"
+      },
+      {
+        "id": 5,
+        "text": "On English-to-German translation, the Transformer achieved a state-of-the-art score of 28.4 BLEU, beating prior best models by over two BLEU. On English-to-French, it reached 41.8 BLEU after training for 3.5 days on eight GPUs.",
+        "figure": null
+      },
+      {
+        "id": 6,
+        "text": "By removing recurrent layers, the Transformer trains much faster while delivering higher quality across translation and parsing.",
+        "figure": null
+      },
+      {
+        "id": 7,
+        "text": "This shift to pure attention laid the foundation for modern language models.",
+        "figure": null
+      }
+    ],
+    "targetSeconds": 75
+  }
+}

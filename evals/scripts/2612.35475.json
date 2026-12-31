@@ -1,0 +1,53 @@
+{
+  "arxivId": "2612.35475",
+  "frozenAt": "2026-12-31T01:07:47.616Z",
+  "model": "gemini-3.8-flash",
+  "writtenAt": "2026-12-25T08:54:52.164Z",
+  "script": {
+    "arxivId": "2612.35475",
+    "title": "Faster Semi-Naive Bayesian Classifiers in Python",
+    "segments": [
+      {
+        "id": 0,
+        "text": "Naive Bayes is famously fast, but its assumption that every feature is completely independent often hurts accuracy.",
+        "figure": null
+      },
+      {
+        "id": 1,
+        "text": "Semi-naive Bayesian network classifiers fix this by allowing dependencies between attributes, yet existing tools are scattered across different programming languages and struggle with continuous data.",
+        "figure": null
+      },
+      {
+        "id": 2,
+        "text": "A new open-source Python package called scikit-bayes brings the entire family of semi-naive classifiers under a single, standard interface.",
+        "figure": null
+      },
+      {
+        "id": 3,
+        "text": "It works by reformulating complex attribute dependencies into standard Naive Bayes problems on relabelled data, allowing continuous features to stay Gaussian.",
+        "figure": null
+      },
+      {
+        "id": 4,
+        "text": "Across 104 benchmark datasets, scikit-bayes trains four to fifty-one times faster than seven existing tools, and over one hundred times faster than other Python alternatives.",
+        "figure": "fig1"
+      },
+      {
+        "id": 5,
+        "text": "Because its core routines are compiled with Numba and only track observed data values, it scales robustly where rival libraries crash or run out of memory.",
+        "figure": "fig2"
+      },
+      {
+        "id": 6,
+        "text": "Importing the library requires a base memory footprint of around 240 megabytes, though peak memory remains under 300 megabytes in 85 percent of benchmark runs.",
+        "figure": null
+      },
+      {
+        "id": 7,
+        "text": "This brings accurate, lightning-fast Bayesian network classification directly into modern Python workflows.",
+        "figure": null
+      }
+    ],
+    "targetSeconds": 75
+  }
+}

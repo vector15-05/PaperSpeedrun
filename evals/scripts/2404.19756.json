@@ -1,0 +1,53 @@
+{
+  "arxivId": "2404.19756",
+  "frozenAt": "2026-12-31T01:07:47.616Z",
+  "model": "gemini-3.8-flash",
+  "writtenAt": "2026-12-25T09:44:25.026Z",
+  "script": {
+    "arxivId": "2404.19756",
+    "title": "Rethinking Neural Networks with KANs",
+    "segments": [
+      {
+        "id": 0,
+        "text": "What if the foundational building block of modern deep learning is designed backwards?",
+        "figure": null
+      },
+      {
+        "id": 1,
+        "text": "Standard neural networks, called multi-layer perceptrons or MLPs, put fixed activation functions on neurons and learnable weights on connections, making them opaque black boxes.",
+        "figure": null
+      },
+      {
+        "id": 2,
+        "text": "Kolmogorov-Arnold Networks, or KANs, flip this architecture completely.",
+        "figure": null
+      },
+      {
+        "id": 3,
+        "text": "They replace linear weights with learnable, flexible curves called splines placed on the connections, while the neurons simply add incoming signals together.",
+        "figure": "fig1"
+      },
+      {
+        "id": 4,
+        "text": "By simplifying and pruning these connections, researchers can convert the network into exact symbolic formulas that scientists can inspect.",
+        "figure": "fig6"
+      },
+      {
+        "id": 5,
+        "text": "In tests solving a Poisson differential equation, a KAN with about one hundred parameters was one hundred times more accurate than an MLP with ten thousand parameters.",
+        "figure": "fig9"
+      },
+      {
+        "id": 6,
+        "text": "The main trade-off is efficiency: KANs are currently about ten times slower to train than traditional networks.",
+        "figure": null
+      },
+      {
+        "id": 7,
+        "text": "Still, they offer a promising, transparent alternative for discovering mathematical and physical laws.",
+        "figure": null
+      }
+    ],
+    "targetSeconds": 75
+  }
+}

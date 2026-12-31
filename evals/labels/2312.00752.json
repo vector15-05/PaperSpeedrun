@@ -1,0 +1,261 @@
+{
+  "arxivId": "2312.00752",
+  "claims": [
+    {
+      "id": "0.1",
+      "segment": 0,
+      "span": "Modern artificial intelligence relies heavily on Transformers",
+      "claim": "Most modern AI models are built on the Transformer architecture.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "modern FMs are predominantly based on a single type of sequence model: the Transformer",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "The paper says foundation models are predominantly (and in the abstract, almost universally) based on Transformers."
+      },
+      "decision": {
+        "label": "supported",
+        "by": "human",
+        "at": "2026-12-31T01:16:25.266Z"
+      }
+    },
+    {
+      "id": "0.2",
+      "segment": 0,
+      "span": "processing long sequences with them is computationally expensive",
+      "claim": "Transformers are computationally expensive on long sequences.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "have been developed to address Transformers’ computational inefficiency on long sequences",
+        "where": "Abstract",
+        "reasoning": "Stated directly; the introduction adds that attention scales quadratically with the window length."
+      },
+      "decision": null
+    },
+    {
+      "id": "1.1",
+      "segment": 1,
+      "span": "state space models scales linearly with length",
+      "claim": "State space models scale linearly with sequence length.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "This class of models can be computed very efficiently as either a recurrence or convolution, with linear or near-linear scaling in sequence length.",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "The paper says linear or near-linear; 'linearly' is a fair simplification for a general audience."
+      },
+      "decision": null
+    },
+    {
+      "id": "1.2",
+      "segment": 1,
+      "span": "older versions struggled on text",
+      "claim": "Earlier state space models did poorly on text.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "However, they have been less effective at modeling discrete and information-dense data such as text.",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "'Less effective' on text is close enough to 'struggled'."
+      },
+      "decision": null
+    },
+    {
+      "id": "1.3",
+      "segment": 1,
+      "span": "because their internal rules were fixed across time",
+      "claim": "They did poorly on text because their parameters didn't change with the input over time (time-invariance).",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "simply letting the SSM parameters be functions of the input addresses their weakness with discrete modalities",
+        "where": "Abstract",
+        "reasoning": "The paper ties the weakness on discrete data like text to fixed (linear time-invariant) dynamics; Section 3.1 calls this 'the failure mode of LTI models'. 'Fixed across time' is a plain-language version of time-invariant."
+      },
+      "decision": null
+    },
+    {
+      "id": "2.1",
+      "segment": 2,
+      "span": "researchers created Mamba, an architecture based on selective state space models",
+      "claim": "Mamba is a neural network architecture built on selective state space models.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "We integrate these selective SSMs into a simplified end-to-end neural network architecture without attention or even MLP blocks (Mamba).",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": null
+    },
+    {
+      "id": "3.1",
+      "segment": 3,
+      "span": "Mamba makes its parameters depend on the input",
+      "claim": "Mamba's state space parameters depend on the input.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "we design a simple selection mechanism by parameterizing the SSM parameters based on the input",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly; this is the paper's selection mechanism."
+      },
+      "decision": null
+    },
+    {
+      "id": "3.2",
+      "segment": 3,
+      "span": "allowing the model to selectively remember important context and filter out irrelevant noise",
+      "claim": "Input-dependent parameters let the model keep relevant information and ignore irrelevant information.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "This allows the model to filter out irrelevant information and remember relevant information indefinitely.",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Near word for word. Section 3.5.2 also says selectivity allows 'filtering out irrelevant noise tokens'."
+      },
+      "decision": null
+    },
+    {
+      "id": "4.1",
+      "segment": 4,
+      "span": "To keep training fast without convolutions, Mamba uses a hardware-aware algorithm",
+      "claim": "Because input-dependent parameters rule out the fast convolution, Mamba uses a hardware-aware algorithm to stay efficient.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "even though this change prevents the use of efficient convolutions, we design a hardware-aware parallel algorithm in recurrent mode",
+        "where": "Abstract",
+        "reasoning": "Stated directly. The script says 'training'; the algorithm speeds up computing the model in general, which includes training, so this is fair."
+      },
+      "decision": null
+    },
+    {
+      "id": "4.2",
+      "segment": 4,
+      "span": "processes data inside fast memory",
+      "claim": "The algorithm does its computation in the GPU's fast memory (SRAM).",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "we load the SSM parameters (Δ, 𝑨, 𝑩, 𝑪) directly from slow HBM to fast SRAM, perform the discretization and recurrence in SRAM",
+        "where": "Section 3.3.2",
+        "reasoning": "Stated directly."
+      },
+      "decision": null
+    },
+    {
+      "id": "4.3",
+      "segment": 4,
+      "span": "without saving massive intermediate states",
+      "claim": "It avoids storing the large intermediate states.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "computes the model recurrently with a scan instead of convolution, but does not materialize the expanded state",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "Stated directly; Section 3.3.2 adds that intermediate states are recomputed in the backward pass instead of stored."
+      },
+      "decision": null
+    },
+    {
+      "id": "5.1",
+      "segment": 5,
+      "span": "a Mamba model with 3 billion parameters matches Transformers twice its size",
+      "claim": "On language modeling, Mamba-3B matches the quality of Transformers twice its size.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "our Mamba-3B model outperforms Transformers of the same size and matches Transformers twice its size, both in pretraining and downstream evaluation",
+        "where": "Abstract",
+        "reasoning": "Stated directly."
+      },
+      "decision": null
+    },
+    {
+      "id": "5.2",
+      "segment": 5,
+      "span": "while reaching 5 times higher generation throughput",
+      "claim": "Mamba-3B generates text 5 times faster than those Transformers twice its size.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "distorted",
+        "quote": "Our Mamba language model has 5× generation throughput compared to Transformers of similar size",
+        "where": "Section 1 (Introduction)",
+        "reasoning": "The known fig8 error. 'While' ties the 5× to Transformers twice Mamba's size, but the paper's 5× is against Transformers of similar size (Section 4.5: '4-5× higher inference throughput than a Transformer of similar size'). The throughput benchmark also uses Mamba-1.4B and 6.9B, not 3B."
+      },
+      "decision": null
+    },
+    {
+      "id": "6.1",
+      "segment": 6,
+      "span": "handles context lengths up to 1 million tokens in DNA and audio tasks",
+      "claim": "Mamba works with contexts of up to a million tokens on DNA and audio.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "In both settings, its performance improves with longer context up to million-length sequences.",
+        "where": "Section 1 (Introduction), audio and genomics",
+        "reasoning": "Stated directly (Sections 4.3.2 and 4.4 give the DNA and audio experiments)."
+      },
+      "decision": null
+    },
+    {
+      "id": "6.2",
+      "segment": 6,
+      "span": "continuously improving performance",
+      "claim": "Mamba's performance keeps improving as the context gets longer.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "its pretraining perplexity improves as the context increases",
+        "where": "Section 4.3.2",
+        "reasoning": "Stated for DNA; Figure 7 says the same for audio ('while improving up to minute-long context or million-length sequences')."
+      },
+      "decision": null
+    },
+    {
+      "id": "6.3",
+      "segment": 6,
+      "span": "where prior models plateau",
+      "claim": "Earlier models stop improving (plateau) as the context gets longer.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "distorted",
+        "quote": "On the other hand, the HyenaDNA model gets worse with sequence length.",
+        "where": "Section 4.3.2",
+        "reasoning": "Close but not the same: the only prior model compared on context length (HyenaDNA, DNA only) gets worse, it doesn't plateau, and there's no such comparison for audio. Borderline: you may judge 'plateau' close enough to count as supported."
+      },
+      "decision": null
+    },
+    {
+      "id": "7.1",
+      "segment": 7,
+      "span": "linear sequence models can achieve Transformer quality",
+      "claim": "A linear-time sequence model can match Transformer quality.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "Mamba is the first linear-time sequence model that truly achieves Transformer-quality performance",
+        "where": "Section 1 (Introduction), language modeling",
+        "reasoning": "Stated directly. 'Proves' is strong, but the paper makes the same claim about itself."
+      },
+      "decision": null
+    },
+    {
+      "id": "7.2",
+      "segment": 7,
+      "span": "while running significantly faster",
+      "claim": "Mamba runs significantly faster than Transformers.",
+      "proposal": {
+        "by": "claude-opus-5-6",
+        "label": "supported",
+        "quote": "Mamba enjoys fast inference (5× higher throughput than Transformers) and linear scaling in sequence length",
+        "where": "Abstract",
+        "reasoning": "Supported for inference (generation), which is what the paper measures end to end."
+      },
+      "decision": null
+    }
+  ]
+}

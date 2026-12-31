@@ -1,0 +1,53 @@
+{
+  "arxivId": "2312.00752",
+  "frozenAt": "2026-12-31T01:07:47.615Z",
+  "model": "gemini-3.6-flash",
+  "writtenAt": "2026-12-24T15:25:51.214Z",
+  "script": {
+    "arxivId": "2312.00752",
+    "title": "Mamba: Matching Transformers in Linear Time",
+    "segments": [
+      {
+        "id": 0,
+        "text": "Modern artificial intelligence relies heavily on Transformers, but processing long sequences with them is computationally expensive.",
+        "figure": null
+      },
+      {
+        "id": 1,
+        "text": "An alternative approach called state space models scales linearly with length, but older versions struggled on text because their internal rules were fixed across time.",
+        "figure": null
+      },
+      {
+        "id": 2,
+        "text": "To solve this, researchers created Mamba, an architecture based on selective state space models.",
+        "figure": "fig1"
+      },
+      {
+        "id": 3,
+        "text": "Mamba makes its parameters depend on the input, allowing the model to selectively remember important context and filter out irrelevant noise.",
+        "figure": "fig2"
+      },
+      {
+        "id": 4,
+        "text": "To keep training fast without convolutions, Mamba uses a hardware-aware algorithm that processes data inside fast memory without saving massive intermediate states.",
+        "figure": "fig3"
+      },
+      {
+        "id": 5,
+        "text": "In language modeling, a Mamba model with 3 billion parameters matches Transformers twice its size while reaching 5 times higher generation throughput.",
+        "figure": "fig8"
+      },
+      {
+        "id": 6,
+        "text": "It also handles context lengths up to 1 million tokens in DNA and audio tasks, continuously improving performance where prior models plateau.",
+        "figure": "fig5"
+      },
+      {
+        "id": 7,
+        "text": "Mamba proves that linear sequence models can achieve Transformer quality while running significantly faster.",
+        "figure": null
+      }
+    ],
+    "targetSeconds": 75
+  }
+}

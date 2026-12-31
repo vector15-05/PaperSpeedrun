@@ -1,0 +1,48 @@
+{
+  "arxivId": "2305.18290",
+  "frozenAt": "2026-12-31T01:07:47.614Z",
+  "model": "gemini-3.8-flash",
+  "writtenAt": "2026-12-25T09:19:06.069Z",
+  "script": {
+    "arxivId": "2305.18290",
+    "title": "Aligning AI Without Reinforcement Learning",
+    "segments": [
+      {
+        "id": 0,
+        "text": "Teaching artificial intelligence to prefer helpful answers usually requires complex reinforcement learning, but what if you could skip it entirely?",
+        "figure": null
+      },
+      {
+        "id": 1,
+        "text": "Today, aligning large language models, or LLMs, relies on reinforcement learning from human feedback, or RLHF. This requires training a separate reward scoring model and running unstable reinforcement loops.",
+        "figure": "fig1"
+      },
+      {
+        "id": 2,
+        "text": "Direct Preference Optimization, or DPO, shows that your language model is secretly its own reward model.",
+        "figure": null
+      },
+      {
+        "id": 3,
+        "text": "By mathematically reparameterizing the reward in terms of policy probabilities, DPO optimizes preferences directly using a simple binary classification loss, with no separate reward model and no reinforcement learning.",
+        "figure": null
+      },
+      {
+        "id": 4,
+        "text": "On Reddit summarization, DPO achieved a 61 percent win rate against human references, beating traditional PPO-based RLHF at 57 percent.",
+        "figure": "fig2"
+      },
+      {
+        "id": 5,
+        "text": "It provides a much more stable and lightweight training recipe, although scaling it to the largest frontier models remains an exciting open question.",
+        "figure": null
+      },
+      {
+        "id": 6,
+        "text": "Sometimes the cleanest solution is finding the simple math hidden in plain sight.",
+        "figure": null
+      }
+    ],
+    "targetSeconds": 75
+  }
+}

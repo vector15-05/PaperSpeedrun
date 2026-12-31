@@ -21,7 +21,8 @@
     "apps",
     "packages",
     "workers",
-    "scripts"
+    "scripts",
+    "evals"
   ],
   "exclude": [
     "apps/web"

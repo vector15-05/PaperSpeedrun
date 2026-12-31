@@ -1,0 +1,48 @@
+{
+  "arxivId": "2612.40729",
+  "frozenAt": "2026-12-31T01:07:47.617Z",
+  "model": "gemini-3.8-flash",
+  "writtenAt": "2026-12-25T11:23:41.862Z",
+  "script": {
+    "arxivId": "2612.40729",
+    "title": "Who Should Finance Social Value?",
+    "segments": [
+      {
+        "id": 0,
+        "text": "When a project creates real social value, should it be funded by a private investor, an endowed foundation, or the government?",
+        "figure": null
+      },
+      {
+        "id": 1,
+        "text": "Early on, project teams invest specialized skills and effort whose ultimate success depends on whether future funding is renewed or diverted to new opportunities.",
+        "figure": null
+      },
+      {
+        "id": 2,
+        "text": "To encourage that early effort, private investors can purchase costly contractual guarantees to protect the project from being cancelled.",
+        "figure": null
+      },
+      {
+        "id": 3,
+        "text": "You might expect that aligning private profits more closely with social goals would improve the outcome. But better alignment also changes the investor's outside alternatives.",
+        "figure": null
+      },
+      {
+        "id": 4,
+        "text": "The paper proves mathematically that the investor actually responds by reducing protection. That pulls down early investment and reduces social welfare, even as the investor's own financial surplus increases.",
+        "figure": null
+      },
+      {
+        "id": 5,
+        "text": "As private welfare drops, the socially preferred provider can flip entirely, making a purpose-bound foundation or the government the better choice.",
+        "figure": null
+      },
+      {
+        "id": 6,
+        "text": "An investor's willingness to finance a socially valuable project does not mean they are the right institution to control its future.",
+        "figure": null
+      }
+    ],
+    "targetSeconds": 75
+  }
+}
